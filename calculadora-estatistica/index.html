@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora estatística</title>
-<meta name="claude:search" content="Calculadora estatística em português para colar uma lista de números e obter média, mediana, moda, desvio padrão, variância, quartis, assimetria, curtose e intervalo de confiança, com histograma, box plot e tabela de frequências. Também calcula correlação e regressão linear com gráfico de dispersão e probabilidades da distribuição normal com a área sombreada na curva. Funciona como uma calculadora de estatística descritiva e inferencial, parecida com as funções estatísticas de uma planilha. Uma aba didática de passo a passo mostra cada fórmula e a mesma conta com os números do usuário.">
+<meta name="claude:search" content="Calculadora estatística em português para colar uma lista de números e obter média, mediana, moda, desvio padrão, variância, quartis, assimetria, curtose e intervalo de confiança, com histograma, box plot e tabela de frequências. Também calcula correlação e regressão linear com gráfico de dispersão e probabilidades da distribuição normal com a área sombreada na curva. Funciona como uma calculadora de estatística descritiva e inferencial, parecida com as funções estatísticas de uma planilha. Inclui gráfico de controle de medidas individuais e capacidade do processo (Cp, Cpk), uma aba de resumo com as conclusões dos cálculos e uma aba didática de passo a passo que mostra cada fórmula e a mesma conta com os números do usuário.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e7c86">
 <link rel="icon" href="icon-192.png">
@@ -14,9 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-:root{--c1:#eef5f4;--c2:#ffffff;--c3:#f6faf9;--c4:#102a2e;--c5:#587073;--c6:#d6e4e2;--c7:#0e7c86;--c8:#08525a;--c9:#e1f2f0;--c10:#a6e0e2;--c11:#0e7c86;--c12:#ef5330;--c13:#2f6fde;--c14:#0e7c8626;--c15:#fff;--c16:#ffe9e2;--c17:#dff3f1;--c18:#a46400;--c19:#fff2d3;--c20:#e4edff;--c21:#f5faf9;--c22:#4a5a6a;--c23:#eceff3}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--c1:#0b1618;--c2:#142427;--c3:#0e1c1e;--c4:#e6f1f0;--c5:#9db5b6;--c6:#29403f;--c7:#35c0c9;--c8:#0d4a50;--c9:#173a3d;--c10:#1f727a;--c11:#62d4dc;--c12:#ff7f5e;--c13:#78a9ff;--c14:#35c0c933;--c15:#0b1618;--c16:#3a211a;--c17:#153a3d;--c18:#ffc857;--c19:#3a3015;--c20:#1a2747;--c21:#112022;--c22:#b8c4cf;--c23:#1c2329}}
-:root[data-theme=dark]{--c1:#0b1618;--c2:#142427;--c3:#0e1c1e;--c4:#e6f1f0;--c5:#9db5b6;--c6:#29403f;--c7:#35c0c9;--c8:#0d4a50;--c9:#173a3d;--c10:#1f727a;--c11:#62d4dc;--c12:#ff7f5e;--c13:#78a9ff;--c14:#35c0c933;--c15:#0b1618;--c16:#3a211a;--c17:#153a3d;--c18:#ffc857;--c19:#3a3015;--c20:#1a2747;--c21:#112022;--c22:#b8c4cf;--c23:#1c2329}
+:root{--c1:#eef5f4;--c2:#ffffff;--c3:#f6faf9;--c4:#102a2e;--c5:#587073;--c6:#d6e4e2;--c7:#0e7c86;--c8:#08525a;--c9:#e1f2f0;--c10:#a6e0e2;--c11:#0e7c86;--c12:#ef5330;--c13:#2f6fde;--c14:#0e7c8626;--c15:#fff;--c16:#ffe9e2;--c17:#dff3f1;--c18:#a46400;--c19:#fff2d3;--c20:#e4edff;--c21:#f5faf9;--c22:#4a5a6a;--c23:#eceff3;--c24:#b0306a;--c25:#fde7f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--c1:#0b1618;--c2:#142427;--c3:#0e1c1e;--c4:#e6f1f0;--c5:#9db5b6;--c6:#29403f;--c7:#35c0c9;--c8:#0d4a50;--c9:#173a3d;--c10:#1f727a;--c11:#62d4dc;--c12:#ff7f5e;--c13:#78a9ff;--c14:#35c0c933;--c15:#0b1618;--c16:#3a211a;--c17:#153a3d;--c18:#ffc857;--c19:#3a3015;--c20:#1a2747;--c21:#112022;--c22:#b8c4cf;--c23:#1c2329;--c24:#ff8fc0;--c25:#3a1a28}}
+:root[data-theme=dark]{--c1:#0b1618;--c2:#142427;--c3:#0e1c1e;--c4:#e6f1f0;--c5:#9db5b6;--c6:#29403f;--c7:#35c0c9;--c8:#0d4a50;--c9:#173a3d;--c10:#1f727a;--c11:#62d4dc;--c12:#ff7f5e;--c13:#78a9ff;--c14:#35c0c933;--c15:#0b1618;--c16:#3a211a;--c17:#153a3d;--c18:#ffc857;--c19:#3a3015;--c20:#1a2747;--c21:#112022;--c22:#b8c4cf;--c23:#1c2329;--c24:#ff8fc0;--c25:#3a1a28}
 :root{color-scheme:light dark;
 --bg:var(--c1);--card:var(--c2);--field:var(--c3);
 --ink:var(--c4);--muted:var(--c5);--line:var(--c6);
@@ -109,26 +109,70 @@ td small{display:block;color:var(--muted);font-size:13px;font-weight:400}
 .g3{--gc:var(--c18);--gb:var(--c19)}
 .g4{--gc:var(--sky);--gb:var(--c20)}
 .g5{--gc:var(--c22);--gb:var(--c23)}
-.learn{display:grid;gap:clamp(16px,2.4vw,28px)}
-.intro,.part{background:var(--card);border-radius:22px;padding:clamp(18px,2.6vw,32px);box-shadow:var(--shadow)}
-.intro p{max-width:70ch;margin:0}
-.part>h2{color:var(--gc);font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
-.step{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:20px 0;border-top:1px solid var(--line)}
-.step:first-child{border-top:0}
-.step h3{margin:5px 0 6px;font-size:18px}
-.step p{margin:0 0 8px;max-width:75ch}
-.num{width:36px;height:36px;border-radius:50%;background:var(--gc);color:var(--card);display:grid;place-items:center;font-weight:800}
-.f{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:2px 14px;margin:8px 0;overflow-x:auto;overflow-y:hidden}
-.f.sub{background:var(--gb);border-color:transparent}
+.g6{--gc:var(--c24);--gb:var(--c25)}
+.sub{font-size:14px;font-weight:800;color:var(--muted);margin:18px 0 8px}
+.learn,.sum{display:grid;gap:clamp(16px,2.4vw,24px)}
+.intro,.scard{background:var(--card);border-radius:22px;padding:clamp(18px,2.6vw,32px);box-shadow:var(--shadow)}
+.intro p{max-width:75ch;margin:0 0 8px}
+.intro h2,.scard h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 6px}
+.scard h2{color:var(--gc)}
+.ltabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ltabs button{min-height:44px;padding:8px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.ltabs button:hover{border-color:var(--pri)}
+.ltabs button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.topic{display:grid;gap:clamp(14px,2vw,20px)}
+.tintro{background:var(--gb);border-radius:22px;padding:clamp(18px,2.6vw,30px)}
+.tintro h2{color:var(--gc);font-size:clamp(24px,3vw,32px);margin:0 0 8px;line-height:1.1}
+.tintro p{max-width:75ch;margin:0 0 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.toc button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;text-align:left}
+.toc button:hover{box-shadow:0 0 0 2px var(--gc)}
+.toc b,.num{display:grid;place-items:center;border-radius:50%;background:var(--gc);color:var(--card);font-weight:800;flex:none}
+.toc b{width:24px;height:24px;font-size:13px}
+.lstep{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:clamp(18px,2.6vw,30px);display:grid;gap:12px;scroll-margin-top:16px}
+.lstep>header{display:flex;gap:14px;align-items:center;margin-bottom:4px}
+.num{width:46px;height:46px;font-size:19px}
+.lstep h3{margin:0;font-size:clamp(19px,2.2vw,24px);line-height:1.2}
+.tag{margin:3px 0 0;font-size:14px;color:var(--muted);font-weight:600}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.blk{border-radius:16px;padding:14px 16px;background:var(--field);border:1px solid var(--line)}
+.blk h4{margin:0 0 6px;font-size:14px;font-weight:800;color:var(--gc)}
+.blk p{margin:0 0 8px;max-width:80ch}.blk p:last-child{margin-bottom:0}
+.blk.calc{background:var(--gb);border-color:transparent}
+.blk.resb{background:var(--gc);border:0;color:var(--card)}
+.blk.resb h4{color:inherit;opacity:.85}
+.resv{font-size:clamp(19px,2.4vw,24px);font-weight:800;margin:0}
+.blk.care{background:var(--c19);border-color:transparent}
+.blk.care h4{color:var(--c18)}
+.blk.ref ul,.bib{margin:0;padding-left:20px}
+.blk.ref li,.bib li{margin:3px 0}
+.f{overflow-x:auto;overflow-y:hidden}
+.f+.f{border-top:1px dashed var(--line)}
 .f code{display:block;padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.katex-display{margin:.55em 0}
+.katex-display{margin:.5em 0}
 .katex{font-size:1.1em}
-.res{font-weight:700}
-.res b{color:var(--gc);font-size:1.1em}
-.vals{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.vals span{background:var(--gb);border-radius:8px;padding:2px 9px;font-variant-numeric:tabular-nums;font-size:15px}
-.step table{margin:8px 0;font-size:15px}
-.step tr.tot td{font-weight:800;border-top:2px solid var(--line)}
+.sym{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:15px;align-items:baseline}
+.sym dt{font-weight:700}
+.sym dd{margin:0;color:var(--muted)}
+.vals{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.vals span{background:var(--card);border-radius:8px;padding:2px 9px;font-variant-numeric:tabular-nums;font-size:15px}
+.blk table{margin:8px 0;font-size:15px;background:var(--card);border-radius:10px}
+.blk tr.tot td{font-weight:800;border-top:2px solid var(--line)}
+.shead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.shead .row{margin:0;flex:0 1 460px;align-items:flex-end}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 6px}
+.minis div{background:var(--gb);border-radius:14px;padding:10px 14px}
+.minis span{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.minis b{display:block;font-size:22px;font-weight:800;color:var(--gc);overflow-wrap:anywhere}
+.sh{font-size:16px;margin:18px 0 8px}
+.how{margin:0;padding-left:22px}
+.how li{margin:5px 0;max-width:85ch}
+.claims{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.claims li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--field);border:1px solid var(--line)}
+.claims em{font-style:normal;font-size:13px;font-weight:800;padding:3px 9px;border-radius:8px;white-space:nowrap}
+.cok em{background:var(--c17);color:var(--pri)}
+.cwarn em{background:var(--c16);color:var(--mag)}
+.cinfo em{background:var(--c20);color:var(--sky)}
 .bar{height:8px;border-radius:4px;background:var(--tint);margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--pri),var(--mag))}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -147,6 +191,7 @@ td small{display:block;color:var(--muted);font-size:13px;font-weight:400}
         <button role="tab" id="tab-descritiva" data-v="descritiva" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estatística descritiva</button>
         <button role="tab" id="tab-regressao" data-v="regressao" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 20 21 5"/><circle cx="6" cy="14" r="1.6" fill="currentColor"/><circle cx="11" cy="13" r="1.6" fill="currentColor"/><circle cx="15" cy="8" r="1.6" fill="currentColor"/><circle cx="19" cy="10" r="1.6" fill="currentColor"/></svg>Correlação e regressão</button>
         <button role="tab" id="tab-normal" data-v="normal" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 20c5 0 6-15 10-15s5 15 10 15"/></svg>Distribuição normal</button>
+        <button role="tab" id="tab-resumo" data-v="resumo" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8M9 9h3"/></svg>Resumo e conclusões</button>
         <button role="tab" id="tab-aprenda" data-v="aprenda" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>Passo a passo</button>
       </nav>
     </div>
@@ -187,6 +232,12 @@ td small{display:block;color:var(--muted);font-size:13px;font-weight:400}
         <div><label for="d-conf">Confiança</label>
           <select id="d-conf"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></div>
       </div>
+      <p class="sub">Especificação do processo (opcional)</p>
+      <div class="two">
+        <div><label for="d-lie">Limite inferior (LIE)</label><input type="text" id="d-lie" inputmode="decimal"></div>
+        <div><label for="d-lse">Limite superior (LSE)</label><input type="text" id="d-lse" inputmode="decimal"></div>
+      </div>
+      <p class="hint">Com os limites, o app calcula a capacidade do processo (Cp, Cpk). Para o gráfico de controle, digite os valores na ordem em que foram medidos.</p>
       <div class="row">
         <button class="btn" id="d-ex1">Exemplo: notas</button>
         <button class="btn" id="d-ex2">Exemplo: tempos</button>
@@ -285,21 +336,49 @@ td small{display:block;color:var(--muted);font-size:13px;font-weight:400}
   </div></div>
 </section>
 
+<!-- RESUMO -->
+<section id="v-resumo" class="view" hidden>
+  <div class="band"><div class="wrap sum">
+    <div class="intro">
+      <div class="shead">
+        <div>
+          <h2>Resumo e conclusões</h2>
+          <p>Os principais resultados das calculadoras, como cada um foi obtido e o que os cálculos permitem afirmar. Escolha o tipo de estudo para adaptar as conclusões.</p>
+        </div>
+        <div class="row">
+          <div><label for="s-study">Tipo de estudo</label>
+            <select id="s-study"><option value="geral">Análise geral</option><option value="qualidade">Controle de qualidade</option><option value="producao">Produção e operações</option></select></div>
+          <button class="btn" id="s-copy">Copiar resumo</button>
+        </div>
+      </div>
+    </div>
+    <div id="s-body" class="sum"></div>
+  </div></div>
+</section>
+
 <!-- PASSO A PASSO -->
 <section id="v-aprenda" class="view" hidden>
   <div class="band"><div class="wrap learn">
     <div class="intro">
       <h2>Passo a passo com fórmulas</h2>
-      <p>Cada conta da calculadora explicada: primeiro a fórmula geral, depois a mesma fórmula com os seus números. Os valores vêm das outras abas, então mude os dados lá e esta página acompanha.</p>
-      <div class="row">
-        <button class="btn" data-j="l-d">Estatística descritiva</button>
-        <button class="btn" data-j="l-r">Correlação e regressão</button>
-        <button class="btn" data-j="l-n">Distribuição normal</button>
+      <p>Escolha um tema. Cada passo é separado em partes: o que é, para que serve, a fórmula com o significado de cada símbolo, a conta com os seus números, o resultado, como interpretar, cuidados e onde estudar nos livros. Os números vêm das outras abas e mudam junto com elas.</p>
+      <div class="ltabs" role="group" aria-label="Temas">
+        <button data-lt="d" aria-pressed="true">Estatística descritiva</button>
+        <button data-lt="q" aria-pressed="false">Qualidade do processo</button>
+        <button data-lt="r" aria-pressed="false">Correlação e regressão</button>
+        <button data-lt="n" aria-pressed="false">Distribuição normal</button>
       </div>
     </div>
-    <div class="part g1"><h2>Estatística descritiva</h2><div id="l-d"></div></div>
-    <div class="part g2"><h2>Correlação e regressão</h2><div id="l-r"></div></div>
-    <div class="part g4"><h2>Distribuição normal</h2><div id="l-n"></div></div>
+    <div id="l-body"></div>
+    <div class="intro">
+      <h2>Bibliografia</h2>
+      <ul class="bib">
+        <li>MONTGOMERY, Douglas C.; RUNGER, George C. <i>Estatística aplicada e probabilidade para engenheiros</i>. Rio de Janeiro: LTC.</li>
+        <li>MONTGOMERY, Douglas C. <i>Introdução ao controle estatístico da qualidade</i>. Rio de Janeiro: LTC.</li>
+        <li>SLACK, Nigel et al. <i>Administração da produção</i>. São Paulo: Atlas.</li>
+      </ul>
+      <p class="hint">Capítulos e páginas mudam de uma edição para outra. Em cada passo, o campo “Onde estudar” indica o assunto: procure-o no sumário ou no índice remissivo da sua edição.</p>
+    </div>
   </div></div>
 </section>
 </main>
@@ -423,17 +502,17 @@ const EX = {
   estudo: '2 5,1\n3 5,8\n4 6,0\n5 6,9\n6 7,1\n7 7,8\n8 8,0\n9 8,6\n10 8,9\n1 4,2\n3,5 6,1\n6,5 7,6\n8,5 8,1\n11 9,3',
   anuncio: '10 52\n15 61\n20 70\n25 74\n30 85\n35 88\n40 97\n12 55\n22 69\n28 80\n33 90\n45 101'
 };
-const DEF = {view: 'descritiva', d: EX.notas, kind: 's', conf: '0.95', r: EX.estudo, rx: '6', mu: '170', sd: '8', mode: 'in', a: '160', b: '180', p: '0,95'};
+const DEF = {view: 'descritiva', d: EX.notas, kind: 's', conf: '0.95', r: EX.estudo, rx: '6', mu: '170', sd: '8', mode: 'in', a: '160', b: '180', p: '0,95', lie: '', lse: '', lt: 'd', study: 'geral'};
 let st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem('calc-estat') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('calc-estat', JSON.stringify(st)); } catch (e) {} };
 
 /* ---------- abas ---------- */
-const VIEWS = ['descritiva', 'regressao', 'normal', 'aprenda'];
+const VIEWS = ['descritiva', 'regressao', 'normal', 'resumo', 'aprenda'];
 function show(v) {
   if (!VIEWS.includes(v)) v = 'descritiva';
   for (const k of VIEWS) { $('v-' + k).hidden = k !== v; $('tab-' + k).setAttribute('aria-selected', k === v); }
-  if (v === 'descritiva') drawD(); if (v === 'regressao') drawR(); if (v === 'normal') drawN(); if (v === 'aprenda') renderL();
+  if (v === 'descritiva') drawD(); if (v === 'regressao') drawR(); if (v === 'normal') drawN(); if (v === 'aprenda') renderL(); if (v === 'resumo') renderS();
 }
 for (const b of document.querySelectorAll('nav button')) b.addEventListener('click', () => { location.hash = b.dataset.v; show(b.dataset.v); });
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
@@ -453,6 +532,24 @@ const tiles = (rows, spec) => spec.map(([t, c, a, b]) => `<section class="grp ${
 
 /* ---------- DESCRITIVA ---------- */
 let dRes = null;
+function quality(x, r) {
+  const n = x.length; if (n < 2) return null;
+  const MR = x.slice(1).map((v, i) => Math.abs(v - x[i])), mrbar = MR.reduce((a, b) => a + b, 0) / MR.length, sigW = mrbar / 1.128;
+  const m = r.mean, lcs = m + 3 * sigW, lci = m - 3 * sigW;
+  const outC = x.map((v, i) => (v > lcs || v < lci) ? i : -1).filter(i => i >= 0);
+  const lie = num(st.lie || ''), lse = num(st.lse || ''), hasL = isFinite(lie), hasU = isFinite(lse);
+  const badSpec = hasL && hasU && lie >= lse;
+  const q = {x, MR, mrbar, sigW, lcs, lci, outC, lie, lse, hasL, hasU, badSpec, spec: (hasL || hasU) && !badSpec && sigW > 0 && r.sdS > 0};
+  if (q.spec) {
+    const s = r.sdS;
+    q.cpu = hasU ? (lse - m) / (3 * sigW) : NaN; q.cpl = hasL ? (m - lie) / (3 * sigW) : NaN;
+    q.cp = hasL && hasU ? (lse - lie) / (6 * sigW) : NaN; q.cpk = Math.min(...[q.cpu, q.cpl].filter(isFinite));
+    q.ppu = hasU ? (lse - m) / (3 * s) : NaN; q.ppl = hasL ? (m - lie) / (3 * s) : NaN;
+    q.pp = hasL && hasU ? (lse - lie) / (6 * s) : NaN; q.ppk = Math.min(...[q.ppu, q.ppl].filter(isFinite));
+    q.pl = hasL ? Phi((lie - m) / s) : 0; q.pu = hasU ? 1 - Phi((lse - m) / s) : 0; q.pout = q.pl + q.pu;
+  }
+  return q;
+}
 function calcD() {
   const {vals, bad} = parseList(st.d);
   $('d-warn').hidden = !bad.length;
@@ -484,8 +581,19 @@ function calcD() {
     ['Média harmônica', fmt(r.harm), isFinite(r.harm) ? '' : 'Só com valores positivos'],
     ['Valores atípicos', r.out.length ? r.out.map(v => fmt(v)).join('; ') : 'Nenhum', 'Fora de Q1 − 1,5·IIQ e Q3 + 1,5·IIQ']
   ];
+  const q = quality(vals, r); dRes.q = q;
+  if (q) {
+    rows.push(['Amplitude móvel média (MR̄)', fmt(q.mrbar), 'Média das diferenças entre valores consecutivos'],
+      ['Limites de controle (gráfico I)', `${fmt(q.lci)} a ${fmt(q.lcs)}`, 'x̄ ± 3σ̂, com σ̂ = MR̄ ÷ 1,128'],
+      ['Pontos fora de controle', q.outC.length ? q.outC.map(i => 'nº ' + (i + 1)).join('; ') : 'Nenhum', 'Na ordem em que os dados foram digitados']);
+    if (q.spec) rows.push(['Cp / Cpk', `${fmt(q.cp, 2)} / ${fmt(q.cpk, 2)}`, 'Capacidade com σ̂ de curto prazo'],
+      ['Pp / Ppk', `${fmt(q.pp, 2)} / ${fmt(q.ppk, 2)}`, 'Desempenho com o desvio padrão s'],
+      ['Fora da especificação (estimado)', `${fmt(q.pout * 100, 3)}% · ${fmt(q.pout * 1e6, 0)} ppm`, 'Supondo distribuição normal']);
+  }
+  $('d-warn').hidden = !bad.length && !(q && q.badSpec);
+  if (q && q.badSpec) $('d-warn').textContent = (bad.length ? $('d-warn').textContent + ' · ' : '') + 'O LIE precisa ser menor que o LSE.';
   dRes.rows = rows;
-  $('d-table').innerHTML = tiles(rows, [['Centro dos dados', 'g1', 0, 4], ['Posição e extremos', 'g4', 5, 10], ['Dispersão', 'g2', 11, 16], ['Forma e confiança', 'g3', 17, 19], ['Outras medidas', 'g5', 20, 22]]);
+  $('d-table').innerHTML = tiles(rows, [['Centro dos dados', 'g1', 0, 4], ['Posição e extremos', 'g4', 5, 10], ['Dispersão', 'g2', 11, 16], ['Forma e confiança', 'g3', 17, 19], ['Outras medidas', 'g5', 20, 22], ...(rows.length > 23 ? [['Controle e capacidade do processo', 'g6', 23, rows.length - 1]] : [])]);
   const cl = classes(r); dRes.cl = cl;
   $('d-fhint').textContent = `${cl.length} classes pela regra de Sturges. Cada classe inclui o limite inferior; a última inclui também o superior.`;
   let acc = 0; const maxF = Math.max(...cl.map(c => c.f));
@@ -537,6 +645,7 @@ function drawD() {
 $('d-data').addEventListener('input', e => { st.d = e.target.value; save(); calcD(); });
 $('d-kind').addEventListener('change', e => { st.kind = e.target.value; save(); calcD(); });
 $('d-conf').addEventListener('change', e => { st.conf = e.target.value; save(); calcD(); });
+for (const k of ['lie', 'lse']) $('d-' + k).addEventListener('input', e => { st[k] = e.target.value; save(); calcD(); });
 const setD = v => { st.d = v; $('d-data').value = v; save(); calcD(); };
 $('d-ex1').addEventListener('click', () => setD(EX.notas));
 $('d-ex2').addEventListener('click', () => setD(EX.tempos));
@@ -703,214 +812,607 @@ $('n-mode').addEventListener('change', e => { st.mode = e.target.value; save(); 
 
 /* ---------- PASSO A PASSO ---------- */
 const K = t => window.katex ? katex.renderToString(t, {displayMode: true, throwOnError: false}) : `<code>${esc(t)}</code>`;
+const Ki = t => window.katex ? katex.renderToString(t, {throwOnError: false}) : esc(t);
 const T = (v, d = 4) => fmt(v, d).replace(/,/g, '{,}');
 const P = (v, d) => v < 0 ? `(${T(v, d)})` : T(v, d);
 const expand = (a, op = ' + ') => a.length <= 8 ? a.join(op) : a.slice(0, 3).join(op) + op + '\\cdots' + op + a.slice(-2).join(op);
 const chips = (a, max = 80) => `<div class="vals">${a.slice(0, max).map(v => `<span>${v}</span>`).join('')}${a.length > max ? `<span>… mais ${a.length - max}</span>` : ''}</div>`;
 const tbl = (head, rows, foot) => `<div class="scroll"><table><tr>${head.map(h => `<th class="n">${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td class="n">${c}</td>`).join('')}</tr>`).join('')}${foot ? `<tr class="tot">${foot.map(c => `<td class="n">${c}</td>`).join('')}</tr>` : ''}</table></div>`;
-let sn = 0;
-const step = (title, text, fs, res) => `<article class="step"><div class="num">${++sn}</div><div><h3>${title}</h3>${text}${fs.map((f, i) => `<div class="f${i ? ' sub' : ''}">${K(f)}</div>`).join('')}${res ? `<p class="res">${res}</p>` : ''}</div></article>`;
+const REF = {
+  mr: 'Montgomery e Runger, <i>Estatística Aplicada e Probabilidade para Engenheiros</i>',
+  mq: 'Montgomery, <i>Introdução ao Controle Estatístico da Qualidade</i>',
+  sl: 'Slack et al., <i>Administração da Produção</i>'
+};
+const cvClass = cv => cv <= 15 ? 'baixa' : cv <= 30 ? 'média' : 'alta';
+let ln = 0, toc = [];
+function card(o) {
+  const id = 'p-' + o.id; ln++; toc.push([id, o.t]);
+  const blk = (h, c, cls = '') => c ? `<div class="blk ${cls}"><h4>${h}</h4>${c}</div>` : '';
+  const fs = a => (a || []).map(f => `<div class="f">${K(f)}</div>`).join('');
+  const sym = o.sym && o.sym.length ? `<dl class="sym">${o.sym.map(s => `<dt>${Ki(s[0])}</dt><dd>${s[1]}</dd>`).join('')}</dl>` : '';
+  const calc = (o.pre || '') + fs(o.calc) + (o.table || '');
+  return `<article class="lstep" id="${id}"><header><span class="num">${ln}</span><div><h3>${o.t}</h3>${o.tag ? `<p class="tag">${o.tag}</p>` : ''}</div></header>
+${o.what || o.why ? `<div class="duo">${blk('O que é', o.what && `<p>${o.what}</p>`)}${blk('Para que serve', o.why && `<p>${o.why}</p>`)}</div>` : ''}
+${blk('Fórmula', o.f && o.f.length ? fs(o.f) + sym : '')}
+${blk('Com os seus dados', calc, 'calc')}
+${blk('Resultado', o.res && `<p class="resv">${o.res}</p>`, 'resb')}
+${blk('Como interpretar', o.interp && `<p>${o.interp}</p>`)}
+${(o.extra || []).map(e => blk(e[0], `<p>${e[1]}</p>`)).join('')}
+${blk('Atenção', o.warn && `<p>${o.warn}</p>`, 'care')}
+${blk('Onde estudar', o.ref && o.ref.length ? `<ul>${o.ref.map(r => `<li>${REF[r[0]]}: ${r[1]}.</li>`).join('')}</ul>` : '', 'ref')}
+</article>`;
+}
+const emptyMsg = t => `<div class="lstep"><p style="margin:0">${t}</p></div>`;
 
 function learnD() {
-  sn = 0;
+  ln = 0; toc = [];
   const r = dRes;
-  if (!r) return '<p class="hint">Digite dados na aba Estatística descritiva para ver as contas aqui.</p>';
+  if (!r) return emptyMsg('Digite dados na aba Estatística descritiva para ver as contas deste tema.');
   const x = parseList(st.d).vals, n = r.n, s = r.s, m = r.mean, ss = r.varP * n, samp = st.kind === 's';
   const sd = samp ? r.sdS : r.sdP, conf = +st.conf, pc = Math.round(conf * 100);
+  const near = Math.abs(m - r.med) / (r.sdS || 1) < 0.1;
   let h = '';
-  h += step('Organizar os dados',
-    `<p>Primeiro contamos quantos valores existem (n) e os colocamos em ordem crescente. A ordem é usada para achar a mediana, os quartis, o mínimo e o máximo. A notação x<sub>(k)</sub> indica o k-ésimo valor já ordenado.</p>${chips(s.map(v => fmt(v)))}`,
-    [], `n = <b>${n}</b> valores`);
-  h += step('Média aritmética',
-    '<p>A média é a soma de todos os valores dividida pela quantidade de valores. Ela funciona como o ponto de equilíbrio dos dados.</p>',
-    ['\\bar{x} = \\dfrac{\\sum_{i=1}^{n} x_i}{n}', `\\bar{x} = \\dfrac{${expand(x.map(v => P(v)))}}{${n}} = \\dfrac{${T(r.sum)}}{${n}} = ${T(m)}`],
-    `Média = <b>${fmt(m)}</b>`);
-  const k = Math.floor((n + 1) / 2);
-  h += step('Mediana',
-    '<p>A mediana é o valor do meio dos dados ordenados: metade dos valores fica abaixo dela e metade acima. Quando n é ímpar, é o valor central; quando n é par, é a média dos dois valores centrais. Diferente da média, ela quase não é afetada por valores extremos.</p>',
-    n % 2 ? ['Md = x_{\\left(\\frac{n+1}{2}\\right)} \\quad (n \\text{ ímpar})', `Md = x_{\\left(\\frac{${n}+1}{2}\\right)} = x_{(${k})} = ${T(s[k - 1])}`]
-          : ['Md = \\dfrac{x_{(n/2)} + x_{(n/2+1)}}{2} \\quad (n \\text{ par})', `Md = \\dfrac{x_{(${n / 2})} + x_{(${n / 2 + 1})}}{2} = \\dfrac{${P(s[n / 2 - 1])} + ${P(s[n / 2])}}{2} = ${T(r.med)}`],
-    `Mediana = <b>${fmt(r.med)}</b>`);
+  h += card({id: 'd1', t: 'Organizar os dados', tag: 'Preparação',
+    what: 'Um conjunto de dados é uma lista de observações de uma mesma variável. Pode ser uma <b>amostra</b> (uma parte da população que queremos conhecer) ou a <b>população</b> inteira. A quantidade de valores é chamada de n.',
+    why: 'Ordenar os valores do menor para o maior revela o mínimo, o máximo e o meio dos dados. É a base da mediana, dos quartis e do box plot, e ajuda a enxergar erros de digitação.',
+    f: ['x_{(1)} \\le x_{(2)} \\le \\cdots \\le x_{(n)}'],
+    sym: [['x_i', 'i-ésimo valor, na ordem em que foi digitado'], ['x_{(k)}', 'k-ésimo valor depois de ordenar (estatística de ordem)'], ['n', 'quantidade de valores']],
+    pre: chips(s.map(v => fmt(v))), res: `n = ${n} valores, de ${fmt(r.min)} a ${fmt(r.max)}`,
+    interp: `Você indicou que os dados são ${samp ? '<b>uma amostra</b>: as medidas calculadas são estimativas dos valores da população e têm erro de amostragem' : '<b>a população inteira</b>: as medidas calculadas são os próprios parâmetros, sem erro de amostragem'}.`,
+    warn: 'Para representar a população, a amostra deve ser aleatória. Uma amostra tendenciosa leva a conclusões erradas, por mais corretas que estejam as contas.',
+    ref: [['mr', 'população, amostra e amostragem aleatória']]});
+  h += card({id: 'd2', t: 'Média aritmética', tag: 'Medida de tendência central',
+    what: 'A soma de todos os valores dividida pela quantidade de valores. Na amostra é representada por x̄; na população, por μ.',
+    why: 'É a medida de centro mais usada e a base de quase todas as outras fórmulas (variância, intervalos de confiança, regressão, limites de controle).',
+    f: ['\\bar{x} = \\dfrac{\\sum_{i=1}^{n} x_i}{n} = \\dfrac{x_1 + x_2 + \\cdots + x_n}{n}'],
+    sym: [['\\bar{x}', 'média da amostra'], ['\\sum', 'soma de todos os termos'], ['x_i', 'cada valor'], ['n', 'quantidade de valores']],
+    calc: [`\\bar{x} = \\dfrac{${expand(x.map(v => P(v)))}}{${n}}`, `\\bar{x} = \\dfrac{${T(r.sum)}}{${n}} = ${T(m)}`],
+    res: `x̄ = ${fmt(m)}`,
+    interp: `${fmt(m)} é o ponto de equilíbrio dos dados: a soma dos desvios em relação a ele é exatamente zero. ${near ? 'Ela está muito perto da mediana, sinal de dados simétricos.' : `Ela difere da mediana (${fmt(r.med)}), sinal de que valores ${m > r.med ? 'altos' : 'baixos'} estão puxando a média.`}`,
+    warn: 'Como usa todos os valores, a média é sensível a valores extremos: um único erro de digitação pode deslocá-la bastante.',
+    ref: [['mr', 'média amostral como estimador da média populacional μ']]});
+  const k = (n + 1) / 2;
+  h += card({id: 'd3', t: 'Mediana', tag: 'Medida de tendência central robusta',
+    what: 'O valor que divide os dados ordenados em duas metades iguais: 50% dos valores ficam abaixo e 50% acima.',
+    why: 'Não muda quando os valores extremos ficam ainda mais extremos. Por isso é preferida para dados assimétricos, como tempos de espera, prazos de entrega e rendas.',
+    f: ['Md = x_{\\left(\\frac{n+1}{2}\\right)} \\quad \\text{se } n \\text{ é ímpar}', 'Md = \\dfrac{x_{(n/2)} + x_{(n/2+1)}}{2} \\quad \\text{se } n \\text{ é par}'],
+    sym: [['Md', 'mediana'], ['x_{(k)}', 'k-ésimo valor ordenado']],
+    calc: n % 2 ? [`n = ${n} \\text{ é ímpar} \\Rightarrow \\text{posição } \\dfrac{${n}+1}{2} = ${k}`, `Md = x_{(${k})} = ${T(s[k - 1])}`]
+      : [`n = ${n} \\text{ é par} \\Rightarrow \\text{posições } ${n / 2} \\text{ e } ${n / 2 + 1}`, `Md = \\dfrac{x_{(${n / 2})} + x_{(${n / 2 + 1})}}{2} = \\dfrac{${P(s[n / 2 - 1])} + ${P(s[n / 2])}}{2} = ${T(r.med)}`],
+    res: `Md = ${fmt(r.med)}`,
+    interp: `Metade dos valores é menor ou igual a ${fmt(r.med)} e metade é maior ou igual. ${near ? 'Média e mediana praticamente coincidem.' : `Como a média (${fmt(m)}) está ${m > r.med ? 'acima' : 'abaixo'} da mediana, a distribuição tem cauda ${m > r.med ? 'à direita' : 'à esquerda'}.`}`,
+    ref: [['mr', 'mediana amostral']]});
   const cnt = new Map(); for (const v of x) cnt.set(v, (cnt.get(v) || 0) + 1);
-  const top = [...cnt].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 6);
-  h += step('Moda',
-    `<p>A moda é o valor que mais se repete. Pode não existir (quando todos aparecem uma única vez) ou haver mais de uma. Valores mais frequentes nos seus dados:</p>${chips(top.map(e => `${fmt(e[0])} aparece ${e[1]}×`))}`,
-    [], `Moda = <b>${r.modes.length ? r.modes.map(v => fmt(v)).join('; ') : 'sem moda'}</b>`);
-  h += step('Mínimo, máximo e amplitude',
-    '<p>O mínimo e o máximo são o primeiro e o último valor ordenado. A amplitude é a distância entre eles: a medida de dispersão mais simples, mas sensível a valores extremos.</p>',
-    ['A = x_{\\max} - x_{\\min}', `A = ${P(r.max)} - ${P(r.min)} = ${T(r.range)}`],
-    `Amplitude = <b>${fmt(r.range)}</b>`);
+  const top = [...cnt].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 8);
+  h += card({id: 'd4', t: 'Moda', tag: 'Valor mais frequente',
+    what: 'O valor que aparece mais vezes. Pode não existir (quando nenhum valor se repete) ou haver mais de uma.',
+    why: 'É a única medida de centro que serve para dados categóricos (por exemplo, o tipo de defeito mais comum). Em dados numéricos, mostra onde os valores se concentram.',
+    pre: `<p>Contagem dos valores mais frequentes:</p>${chips(top.map(e => `${fmt(e[0])}: ${e[1]}×`))}`,
+    res: `Moda = ${r.modes.length ? r.modes.map(v => fmt(v)).join('; ') : 'não há'}`,
+    interp: !r.modes.length ? 'Nenhum valor se repete, então não existe moda.' : r.modes.length > 1 ? `Há ${r.modes.length} modas (distribuição multimodal). Isso pode indicar a mistura de grupos diferentes, como dois turnos, duas máquinas ou dois fornecedores.` : `O valor ${fmt(r.modes[0])} é o mais frequente (${top[0][1]} vezes).`,
+    ref: [['mq', 'gráfico de Pareto, que usa a mesma ideia de frequência para priorizar os problemas mais comuns']]});
+  h += card({id: 'd5', t: 'Mínimo, máximo e amplitude', tag: 'Medida de dispersão mais simples',
+    what: 'O mínimo e o máximo são o primeiro e o último valor ordenado. A amplitude é a distância entre eles.',
+    why: 'Mostra rapidamente a faixa ocupada pelos dados. Em amostras pequenas é muito usada no controle de qualidade: os gráficos de controle R acompanham a amplitude de cada subgrupo.',
+    f: ['A = x_{\\max} - x_{\\min} = x_{(n)} - x_{(1)}'], sym: [['A', 'amplitude'], ['x_{\\max}, x_{\\min}', 'maior e menor valor']],
+    calc: [`A = ${P(r.max)} - ${P(r.min)} = ${T(r.range)}`], res: `A = ${fmt(r.range)}`,
+    interp: `Todos os dados cabem numa faixa de ${fmt(r.range)} unidades, de ${fmt(r.min)} a ${fmt(r.max)}.`,
+    warn: 'Depende só de dois valores: um único valor atípico a aumenta muito, e ela tende a crescer quando n aumenta.',
+    ref: [['mq', 'amplitude de subgrupos e gráficos de controle x̄ e R']]});
   const qf = (p, nm) => {
     const hh = (n - 1) * p, lo = Math.floor(hh), fr = hh - lo, a = s[lo], b = s[Math.min(lo + 1, n - 1)];
-    return [`h = (${n}-1)\\cdot ${T(p, 2)} = ${T(hh)} \\;\\Rightarrow\\; \\lfloor h \\rfloor = ${lo}, \\; h - \\lfloor h \\rfloor = ${T(fr)}`,
+    return [`${nm}: \\; h = (${n}-1)\\cdot ${T(p, 2)} = ${T(hh)} \\;\\Rightarrow\\; \\lfloor h \\rfloor = ${lo}, \\;\\; h - \\lfloor h \\rfloor = ${T(fr)}`,
       `${nm} = x_{(${lo + 1})} + ${T(fr)}\\cdot\\left(x_{(${Math.min(lo + 2, n)})} - x_{(${lo + 1})}\\right) = ${P(a)} + ${T(fr)}\\cdot(${P(b)} - ${P(a)}) = ${T(a + fr * (b - a))}`];
   };
-  h += step('Quartis e intervalo interquartil',
-    '<p>Os quartis dividem os dados ordenados em quatro partes iguais: Q<sub>1</sub> deixa 25% dos valores abaixo dele e Q<sub>3</sub> deixa 75%. O app usa o mesmo método da função QUARTIL.INC do Excel: calcula a posição h e, se ela cair entre dois valores, interpola entre eles. O intervalo interquartil (IIQ) contém os 50% centrais dos dados.</p>',
-    ['h = (n-1)\\cdot p \\qquad Q_p = x_{(\\lfloor h \\rfloor + 1)} + \\left(h - \\lfloor h \\rfloor\\right)\\left(x_{(\\lfloor h \\rfloor + 2)} - x_{(\\lfloor h \\rfloor + 1)}\\right)',
-      ...qf(0.25, 'Q_1'), ...qf(0.75, 'Q_3'), `IIQ = Q_3 - Q_1 = ${P(r.q3)} - ${P(r.q1)} = ${T(r.iqr)}`],
-    `Q<sub>1</sub> = <b>${fmt(r.q1)}</b> · Q<sub>3</sub> = <b>${fmt(r.q3)}</b> · IIQ = <b>${fmt(r.iqr)}</b>`);
+  h += card({id: 'd6', t: 'Quartis e intervalo interquartil', tag: 'Medidas de posição',
+    what: 'Os quartis dividem os dados ordenados em quatro partes com 25% dos valores cada. Q₁ é o 25º percentil, Q₂ é a mediana e Q₃ é o 75º percentil. O intervalo interquartil (IIQ) é a distância entre Q₃ e Q₁.',
+    why: 'Mostram onde fica a metade central dos dados, sem influência dos extremos. São a base do box plot e do critério de valores atípicos.',
+    f: ['h = (n-1)\\cdot p', 'Q_p = x_{(\\lfloor h \\rfloor + 1)} + \\left(h - \\lfloor h \\rfloor\\right)\\left(x_{(\\lfloor h \\rfloor + 2)} - x_{(\\lfloor h \\rfloor + 1)}\\right)', 'IIQ = Q_3 - Q_1'],
+    sym: [['p', 'proporção desejada (0,25 para Q₁ e 0,75 para Q₃)'], ['h', 'posição, contada a partir de zero'], ['\\lfloor h \\rfloor', 'parte inteira de h'], ['h - \\lfloor h \\rfloor', 'parte decimal, usada para interpolar entre dois valores vizinhos']],
+    calc: [...qf(0.25, 'Q_1'), ...qf(0.75, 'Q_3'), `IIQ = ${P(r.q3)} - ${P(r.q1)} = ${T(r.iqr)}`],
+    res: `Q₁ = ${fmt(r.q1)} · Q₃ = ${fmt(r.q3)} · IIQ = ${fmt(r.iqr)}`,
+    interp: `A metade central dos dados está entre ${fmt(r.q1)} e ${fmt(r.q3)}, uma faixa de ${fmt(r.iqr)}. Um quarto dos valores é menor que ${fmt(r.q1)} e um quarto é maior que ${fmt(r.q3)}.`,
+    warn: 'Existem vários métodos para calcular quartis. Este é o da função QUARTIL.INC do Excel. Livros como o de Montgomery e Runger podem adotar outra convenção de posição, o que muda um pouco os valores quando n é pequeno.',
+    ref: [['mr', 'quartis, percentis e diagrama de caixa (box plot)']]});
   const lim = 12, dev = x.slice(0, lim).map((v, i) => [i + 1, fmt(v), fmt(v - m), fmt((v - m) ** 2)]);
   if (n > lim) dev.push(['…', '…', '…', '…']);
-  h += step('Desvios e soma dos quadrados',
-    `<p>Para medir o espalhamento, calculamos o desvio de cada valor em relação à média (x<sub>i</sub> − x̄) e elevamos ao quadrado, para que desvios negativos e positivos não se cancelem. A soma dos desvios é sempre zero; a soma dos quadrados (SQ) é a base da variância.</p>${tbl(['i', 'x<sub>i</sub>', 'x<sub>i</sub> − x̄', '(x<sub>i</sub> − x̄)²'], dev, ['Σ', fmt(r.sum), '0', fmt(ss)])}`,
-    ['SQ = \\sum_{i=1}^{n} \\left(x_i - \\bar{x}\\right)^2', `SQ = ${expand(x.map(v => `(${T(v)} - ${T(m)})^2`))} = ${T(ss)}`],
-    `SQ = <b>${fmt(ss)}</b>`);
-  h += step('Variância',
-    `<p>A variância é a média dos quadrados dos desvios. Para uma <b>amostra</b> dividimos por n − 1 (correção de Bessel), porque a média da amostra fica naturalmente mais perto dos próprios dados e, sem a correção, a variação da população seria subestimada. Para a <b>população inteira</b> dividimos por n. Você marcou: ${samp ? 'amostra' : 'população'}.</p>`,
-    ['s^2 = \\dfrac{SQ}{n-1} \\;\\;(\\text{amostra}) \\qquad \\sigma^2 = \\dfrac{SQ}{n} \\;\\;(\\text{população})',
-      `s^2 = \\dfrac{${T(ss)}}{${n}-1} = ${T(r.varS)} \\qquad \\sigma^2 = \\dfrac{${T(ss)}}{${n}} = ${T(r.varP)}`],
-    `s² = <b>${fmt(r.varS)}</b> · σ² = <b>${fmt(r.varP)}</b>`);
-  h += step('Desvio padrão',
-    '<p>O desvio padrão é a raiz quadrada da variância. Ele volta para a mesma unidade dos dados, por isso é mais fácil de interpretar: indica a distância típica entre os valores e a média.</p>',
-    ['s = \\sqrt{s^2} \\qquad \\sigma = \\sqrt{\\sigma^2}', `s = \\sqrt{${T(r.varS)}} = ${T(r.sdS)} \\qquad \\sigma = \\sqrt{${T(r.varP)}} = ${T(r.sdP)}`],
-    `s = <b>${fmt(r.sdS)}</b> · σ = <b>${fmt(r.sdP)}</b>`);
-  const sym = samp ? 's' : '\\sigma', cv = sd / m * 100;
-  h += step('Coeficiente de variação',
-    '<p>O coeficiente de variação (CV) compara o desvio padrão com a média, em porcentagem. Serve para comparar a variação de conjuntos com unidades ou escalas diferentes. Uma referência comum: até 15% é baixa dispersão, de 15% a 30% é média e acima de 30% é alta.</p>',
-    [`CV = \\dfrac{${sym}}{\\bar{x}} \\times 100\\%`, `CV = \\dfrac{${T(sd)}}{${P(m)}} \\times 100\\% = ${T(cv, 2)}\\%`],
-    `CV = <b>${fmt(cv, 2)}%</b>`);
-  if (n > 1) h += step(`Erro padrão e intervalo de confiança de ${pc}%`,
-    `<p>O erro padrão (EP) mede quanto a média varia de uma amostra para outra. O intervalo de confiança soma e subtrai da média uma margem de erro, usando o valor crítico t da distribuição t de Student com n − 1 graus de liberdade (a t é usada porque o desvio padrão da população é desconhecido). Interpretação: com ${pc}% de confiança, a média verdadeira da população está entre ${fmt(r.ciL)} e ${fmt(r.ciU)}.</p>`,
-    ['EP = \\dfrac{s}{\\sqrt{n}} \\qquad IC = \\bar{x} \\pm t_{\\alpha/2,\\,n-1}\\cdot EP',
-      `EP = \\dfrac{${T(r.sdS)}}{\\sqrt{${n}}} = ${T(r.se)}`,
-      `\\alpha = 1 - ${T(conf, 2)} = ${T(1 - conf, 2)} \\;\\Rightarrow\\; t_{${T((1 - conf) / 2, 3)},\\,${n - 1}} = ${T(r.tc)}`,
-      `IC = ${T(m)} \\pm ${T(r.tc)}\\cdot ${T(r.se)} = ${T(m)} \\pm ${T(r.tc * r.se)}`,
-      `IC_{${pc}\\%} = \\left[\\,${T(r.ciL)}\\;;\\;${T(r.ciU)}\\,\\right]`],
-    `IC de ${pc}% = <b>${fmt(r.ciL)} a ${fmt(r.ciU)}</b>`);
+  h += card({id: 'd7', t: 'Desvios e soma dos quadrados', tag: 'Base das medidas de dispersão',
+    what: 'O desvio de um valor é a sua distância até a média, com sinal: positivo acima da média, negativo abaixo. A soma dos quadrados (SQ) junta os desvios elevados ao quadrado.',
+    why: 'A soma dos desvios é sempre zero, então não serve para medir espalhamento. Elevando ao quadrado, todos ficam positivos e o total acumula o afastamento dos dados. A SQ é o ponto de partida da variância e do desvio padrão.',
+    f: ['d_i = x_i - \\bar{x}', '\\sum_{i=1}^{n} d_i = 0 \\qquad SQ = \\sum_{i=1}^{n} \\left(x_i - \\bar{x}\\right)^2'],
+    sym: [['d_i', 'desvio do valor i'], ['SQ', 'soma dos quadrados dos desvios']],
+    table: tbl(['i', 'x<sub>i</sub>', 'x<sub>i</sub> − x̄', '(x<sub>i</sub> − x̄)²'], dev, ['Σ', fmt(r.sum), '0', fmt(ss)]),
+    calc: [`SQ = ${expand(x.map(v => `(${T(v)} - ${T(m)})^2`))} = ${T(ss)}`],
+    res: `SQ = ${fmt(ss)}`,
+    interp: 'Valores mais longe da média contribuem muito mais por causa do quadrado: um desvio duas vezes maior pesa quatro vezes mais na soma.',
+    ref: [['mr', 'soma dos quadrados e variância amostral']]});
+  h += card({id: 'd8', t: 'Variância', tag: 'Medida de dispersão',
+    what: 'A média dos quadrados dos desvios. Na amostra é s² e divide a SQ por n − 1; na população é σ² e divide por n.',
+    why: 'É a medida de dispersão usada na teoria: aparece nos intervalos de confiança, nos testes de hipótese, na regressão e nos índices de capacidade.',
+    f: ['s^2 = \\dfrac{SQ}{n-1} \\quad (\\text{amostra}) \\qquad \\sigma^2 = \\dfrac{SQ}{n} \\quad (\\text{população})'],
+    sym: [['s^2', 'variância da amostra'], ['\\sigma^2', 'variância da população'], ['n-1', 'graus de liberdade da amostra']],
+    calc: [`s^2 = \\dfrac{${T(ss)}}{${n}-1} = ${T(r.varS)}`, `\\sigma^2 = \\dfrac{${T(ss)}}{${n}} = ${T(r.varP)}`],
+    res: `s² = ${fmt(r.varS)} · σ² = ${fmt(r.varP)}`,
+    interp: `Você marcou ${samp ? 'amostra, então a medida adequada é s² = ' + fmt(r.varS) : 'população, então a medida adequada é σ² = ' + fmt(r.varP)}. A unidade da variância é a unidade dos dados ao quadrado, por isso ela é difícil de interpretar diretamente.`,
+    extra: [['Por que dividir por n − 1?', 'Os desvios de uma amostra são medidos em relação à média da própria amostra, que fica mais perto dos dados do que a média verdadeira μ. Dividir por n subestimaria a variância; dividir por n − 1 corrige isso e torna s² um estimador não viesado de σ². O valor n − 1 são os graus de liberdade: como os desvios somam zero, só n − 1 deles podem variar livremente.']],
+    ref: [['mr', 'variância amostral, graus de liberdade e estimadores não viesados']]});
+  h += card({id: 'd9', t: 'Desvio padrão', tag: 'Medida de dispersão na unidade dos dados',
+    what: 'A raiz quadrada da variância. Volta para a mesma unidade dos dados.',
+    why: 'Indica a distância típica entre os valores e a média. É a medida de variabilidade mais usada em relatórios, em controle de qualidade e no planejamento da produção.',
+    f: ['s = \\sqrt{s^2} = \\sqrt{\\dfrac{\\sum (x_i-\\bar{x})^2}{n-1}} \\qquad \\sigma = \\sqrt{\\sigma^2}'],
+    sym: [['s', 'desvio padrão da amostra'], ['\\sigma', 'desvio padrão da população']],
+    calc: [`s = \\sqrt{${T(r.varS)}} = ${T(r.sdS)}`, `\\sigma = \\sqrt{${T(r.varP)}} = ${T(r.sdP)}`],
+    res: `${samp ? 's' : 'σ'} = ${fmt(sd)}`,
+    interp: `Os valores ficam, tipicamente, a cerca de ${fmt(sd)} da média. Se os dados forem aproximadamente normais, cerca de 68% ficam entre ${fmt(m - sd)} e ${fmt(m + sd)}, e 95% entre ${fmt(m - 2 * sd)} e ${fmt(m + 2 * sd)}.`,
+    ref: [['mr', 'desvio padrão amostral'], ['sl', 'variabilidade dos processos e seu efeito sobre o desempenho das operações']]});
+  const cv = sd / m * 100;
+  h += card({id: 'd10', t: 'Coeficiente de variação', tag: 'Dispersão relativa',
+    what: 'O desvio padrão expresso como porcentagem da média.',
+    why: 'Permite comparar a variabilidade de conjuntos com unidades ou escalas diferentes, como o tempo de dois processos de duração muito diferente.',
+    f: [`CV = \\dfrac{${samp ? 's' : '\\sigma'}}{\\bar{x}} \\times 100\\%`], sym: [['CV', 'coeficiente de variação']],
+    calc: [`CV = \\dfrac{${T(sd)}}{${P(m)}} \\times 100\\% = ${T(cv, 2)}\\%`], res: `CV = ${fmt(cv, 2)}%`,
+    interp: `Dispersão ${cvClass(cv)}. Uma referência usual: até 15% é baixa, de 15% a 30% é média e acima de 30% é alta.`,
+    warn: 'Só faz sentido para dados positivos medidos a partir de um zero verdadeiro. Com média perto de zero, o CV explode e perde o significado.'});
+  if (n > 1) h += card({id: 'd11', t: `Erro padrão e intervalo de confiança de ${pc}%`, tag: 'Inferência sobre a média da população',
+    what: 'O erro padrão (EP) é o desvio padrão da média amostral. O intervalo de confiança (IC) é uma faixa que, com a confiança escolhida, contém a média verdadeira μ da população.',
+    why: 'A média da amostra é só uma estimativa: outra amostra daria outro valor. O intervalo mostra a precisão dessa estimativa, e fica mais estreito quando n aumenta.',
+    f: ['EP = \\dfrac{s}{\\sqrt{n}}', 'IC = \\bar{x} \\pm t_{\\alpha/2,\\,n-1}\\cdot EP'],
+    sym: [['EP', 'erro padrão da média'], ['1-\\alpha', 'nível de confiança'], ['t_{\\alpha/2,\\,n-1}', 'valor crítico da distribuição t de Student com n − 1 graus de liberdade'], ['t\\cdot EP', 'margem de erro']],
+    calc: [`EP = \\dfrac{${T(r.sdS)}}{\\sqrt{${n}}} = ${T(r.se)}`, `\\alpha = 1 - ${T(conf, 2)} = ${T(1 - conf, 2)} \\;\\Rightarrow\\; t_{${T((1 - conf) / 2, 3)},\\,${n - 1}} = ${T(r.tc)}`,
+      `IC = ${T(m)} \\pm ${T(r.tc)}\\cdot ${T(r.se)} = ${T(m)} \\pm ${T(r.tc * r.se)}`, `IC_{${pc}\\%} = \\left[\\,${T(r.ciL)}\\;;\\;${T(r.ciU)}\\,\\right]`],
+    res: `IC de ${pc}% = ${fmt(r.ciL)} a ${fmt(r.ciU)}`,
+    interp: samp ? `Com ${pc}% de confiança, a média verdadeira da população está entre ${fmt(r.ciL)} e ${fmt(r.ciU)}. Se o procedimento fosse repetido com muitas amostras, ${pc}% dos intervalos construídos conteriam μ.` : 'Você marcou que os dados são a população inteira: nesse caso a média já é exata e o intervalo de confiança não é necessário. Ele aparece aqui só como exercício.',
+    extra: [['Por que a distribuição t?', 'Como σ é desconhecido e é estimado por s, a quantidade (x̄ − μ)/(s/√n) segue a distribuição t de Student com n − 1 graus de liberdade, que tem caudas mais pesadas que a normal para compensar a incerteza extra. Quando n cresce, t se aproxima da normal (1,96 para 95%).']],
+    warn: `O intervalo é sobre a média, não sobre os valores individuais: não significa que ${pc}% dos dados estão nele. Ele supõe amostra aleatória e população aproximadamente normal; com n grande (em geral 30 ou mais) essa suposição pesa menos.`,
+    ref: [['mr', 'intervalo de confiança para a média de uma distribuição normal com variância desconhecida (distribuição t)']]});
   if (n > 3 && r.sdS > 0) {
     const z3 = x.reduce((a, v) => a + ((v - m) / r.sdS) ** 3, 0), z4 = x.reduce((a, v) => a + ((v - m) / r.sdS) ** 4, 0);
-    h += step('Assimetria e curtose',
-      '<p>A assimetria indica para que lado a distribuição tem a cauda mais longa: positiva é cauda à direita, negativa é cauda à esquerda, e perto de 0 é simétrica. A curtose (em excesso) compara o peso das caudas com o da curva normal, que tem curtose 0: positiva indica caudas mais pesadas e pico mais alto. São as mesmas fórmulas das funções DISTORÇÃO e CURT do Excel.</p>',
-      ['g_1 = \\dfrac{n}{(n-1)(n-2)}\\sum_{i=1}^{n}\\left(\\dfrac{x_i-\\bar{x}}{s}\\right)^3',
-        `g_1 = \\dfrac{${n}}{${n - 1}\\cdot ${n - 2}}\\cdot ${P(z3)} = ${T(r.skew)}`,
-        'g_2 = \\dfrac{n(n+1)}{(n-1)(n-2)(n-3)}\\sum_{i=1}^{n}\\left(\\dfrac{x_i-\\bar{x}}{s}\\right)^4 - \\dfrac{3(n-1)^2}{(n-2)(n-3)}',
+    h += card({id: 'd12', t: 'Assimetria e curtose', tag: 'Medidas de forma',
+      what: 'A assimetria (g₁) mede se a distribuição tem uma cauda mais longa de um lado. A curtose em excesso (g₂) compara o peso das caudas com o da curva normal.',
+      why: 'Ajudam a decidir se é razoável supor distribuição normal, o que muitas técnicas exigem (intervalos com n pequeno, capacidade do processo, fração fora da especificação).',
+      f: ['g_1 = \\dfrac{n}{(n-1)(n-2)}\\sum_{i=1}^{n}\\left(\\dfrac{x_i-\\bar{x}}{s}\\right)^3', 'g_2 = \\dfrac{n(n+1)}{(n-1)(n-2)(n-3)}\\sum_{i=1}^{n}\\left(\\dfrac{x_i-\\bar{x}}{s}\\right)^4 - \\dfrac{3(n-1)^2}{(n-2)(n-3)}'],
+      sym: [['\\frac{x_i-\\bar{x}}{s}', 'valor padronizado (quantos desvios padrão está da média)'], ['g_1', 'assimetria: 0 é simétrica, positiva é cauda à direita, negativa é cauda à esquerda'], ['g_2', 'curtose em excesso: 0 é igual à normal, positiva é caudas pesadas']],
+      calc: [`\\sum z_i^3 = ${T(z3)} \\qquad \\sum z_i^4 = ${T(z4)}`, `g_1 = \\dfrac{${n}}{${n - 1}\\cdot ${n - 2}}\\cdot ${P(z3)} = ${T(r.skew)}`,
         `g_2 = \\dfrac{${n}\\cdot ${n + 1}}{${n - 1}\\cdot ${n - 2}\\cdot ${n - 3}}\\cdot ${T(z4)} - \\dfrac{3\\cdot ${n - 1}^2}{${n - 2}\\cdot ${n - 3}} = ${T(r.kurt)}`],
-      `Assimetria = <b>${fmt(r.skew)}</b> · Curtose = <b>${fmt(r.kurt)}</b>`);
+      res: `g₁ = ${fmt(r.skew)} · g₂ = ${fmt(r.kurt)}`,
+      interp: `${Math.abs(r.skew) < 0.5 ? 'A assimetria está perto de zero: distribuição aproximadamente simétrica.' : r.skew > 0 ? 'Assimetria positiva: há uma cauda de valores altos.' : 'Assimetria negativa: há uma cauda de valores baixos.'} ${r.kurt > 1 ? 'A curtose positiva indica caudas mais pesadas que a normal (mais valores extremos).' : r.kurt < -1 ? 'A curtose negativa indica distribuição mais achatada que a normal.' : 'A curtose está próxima da normal.'}`,
+      warn: 'São as mesmas fórmulas das funções DISTORÇÃO e CURT do Excel. Com poucos dados, essas estimativas variam muito: use-as como indicação, não como prova de normalidade.'});
   }
   const lf = r.q1 - 1.5 * r.iqr, uf = r.q3 + 1.5 * r.iqr;
-  h += step('Valores atípicos (outliers)',
-    '<p>Pelo critério de Tukey, usado no box plot, um valor é atípico quando fica abaixo do limite inferior (LI) ou acima do limite superior (LS), a 1,5 IIQ de distância dos quartis.</p>',
-    ['LI = Q_1 - 1{,}5\\cdot IIQ \\qquad LS = Q_3 + 1{,}5\\cdot IIQ',
-      `LI = ${T(r.q1)} - 1{,}5\\cdot ${T(r.iqr)} = ${T(lf)} \\qquad LS = ${T(r.q3)} + 1{,}5\\cdot ${T(r.iqr)} = ${T(uf)}`],
-    `Atípicos: <b>${r.out.length ? r.out.map(v => fmt(v)).join('; ') : 'nenhum'}</b>`);
+  h += card({id: 'd13', t: 'Valores atípicos (outliers)', tag: 'Critério do box plot',
+    what: 'Valores muito afastados do restante. Pelo critério usado no box plot, são os que ficam a mais de 1,5 IIQ abaixo de Q₁ ou acima de Q₃.',
+    why: 'Podem ser erros de medição ou de digitação, ou sinais importantes, como uma falha no processo. Em qualquer caso, precisam ser investigados antes de serem descartados.',
+    f: ['LI = Q_1 - 1{,}5\\cdot IIQ \\qquad LS = Q_3 + 1{,}5\\cdot IIQ'], sym: [['LI, LS', 'limites inferior e superior para valores atípicos']],
+    calc: [`LI = ${T(r.q1)} - 1{,}5\\cdot ${T(r.iqr)} = ${T(lf)}`, `LS = ${T(r.q3)} + 1{,}5\\cdot ${T(r.iqr)} = ${T(uf)}`],
+    res: `Atípicos: ${r.out.length ? r.out.map(v => fmt(v)).join('; ') : 'nenhum'}`,
+    interp: r.out.length ? `${r.out.length === 1 ? 'Um valor está' : r.out.length + ' valores estão'} fora de [${fmt(lf)}; ${fmt(uf)}]. Verifique a origem antes de tirar conclusões; no box plot eles aparecem como pontos rosa.` : `Todos os valores estão dentro de [${fmt(lf)}; ${fmt(uf)}].`,
+    warn: 'Este critério não é o mesmo dos limites de controle do CEP (tema Qualidade do processo), que usam 3 desvios padrão e a ordem dos dados.',
+    ref: [['mr', 'diagrama de caixa (box plot)']]});
   if (r.range > 0) {
     const kc = Math.ceil(Math.log2(n) + 1);
-    h += step('Classes do histograma e da tabela de frequências',
-      '<p>Para agrupar os dados em classes usamos a regra de Sturges, que define o número de classes k a partir de n. A largura de cada classe é a amplitude dividida por k. Na tabela, a frequência relativa é f<sub>i</sub>/n e a acumulada soma as classes anteriores.</p>',
-      ['k = \\left\\lceil \\log_2 n + 1 \\right\\rceil \\qquad h = \\dfrac{x_{\\max} - x_{\\min}}{k} \\qquad fr_i = \\dfrac{f_i}{n}\\times 100\\%',
-        `k = \\left\\lceil \\log_2 ${n} + 1 \\right\\rceil = \\left\\lceil ${T(Math.log2(n) + 1, 3)} \\right\\rceil = ${kc}`,
-        `h = \\dfrac{${P(r.max)} - ${P(r.min)}}{${kc}} = ${T(r.range / kc)}`],
-      `<b>${kc}</b> classes de largura <b>${fmt(r.range / kc)}</b>`);
+    h += card({id: 'd14', t: 'Classes do histograma e tabela de frequências', tag: 'Agrupamento dos dados',
+      what: 'O histograma agrupa os dados em k classes de mesma largura e mostra quantos valores caem em cada uma (frequência).',
+      why: 'Revela o formato da distribuição: simetria, caudas, mais de um pico. É uma das ferramentas básicas do controle estatístico de processo.',
+      f: ['k = \\left\\lceil \\log_2 n + 1 \\right\\rceil \\quad (\\text{regra de Sturges})', 'h = \\dfrac{x_{\\max} - x_{\\min}}{k} \\qquad fr_i = \\dfrac{f_i}{n}\\times 100\\%'],
+      sym: [['k', 'número de classes'], ['\\lceil\\;\\rceil', 'arredondar para cima'], ['h', 'largura de cada classe'], ['f_i, fr_i', 'frequência absoluta e relativa da classe i']],
+      calc: [`k = \\left\\lceil \\log_2 ${n} + 1 \\right\\rceil = \\left\\lceil ${T(Math.log2(n) + 1, 3)} \\right\\rceil = ${kc}`, `h = \\dfrac{${P(r.max)} - ${P(r.min)}}{${kc}} = ${T(r.range / kc)}`],
+      res: `${kc} classes de largura ${fmt(r.range / kc)}`,
+      interp: 'Veja o histograma e a tabela de frequências na aba Estatística descritiva. A frequência acumulada mostra que porcentagem dos dados fica abaixo do fim de cada classe.',
+      ref: [['mr', 'distribuição de frequências e histograma'], ['mq', 'histograma como uma das ferramentas básicas do controle estatístico de processo']]});
   }
+  return h;
+}
+
+function ichart(q, m) {
+  const W = 560, H = 230, L = 40, R = 96, Tp = 12, B = 34, n = q.x.length;
+  const lo = Math.min(q.lci, ...q.x), hi = Math.max(q.lcs, ...q.x), pad = (hi - lo) * 0.08 || 1;
+  const X = i => (L + (n > 1 ? i / (n - 1) : 0.5) * (W - L - R)).toFixed(1);
+  const Y = v => (Tp + (hi + pad - v) / (hi - lo + 2 * pad) * (H - Tp - B)).toFixed(1);
+  const line = (v, c, d, lab) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-width="2"${d ? ' stroke-dasharray="6 5"' : ''}/><text x="${W - R + 6}" y="${+Y(v) + 4}" style="fill:${c};font-weight:700">${lab} ${fmt(v, 2)}</text>`;
+  return `<div class="scroll"><svg viewBox="0 0 ${W} ${H}" style="min-width:520px" role="img" aria-label="Gráfico de controle de medidas individuais">
+${line(q.lcs, 'var(--mag)', 1, 'LCS')}${line(m, 'var(--pri)', 0, 'LC')}${line(q.lci, 'var(--mag)', 1, 'LCI')}
+<polyline points="${q.x.map((v, i) => X(i) + ',' + Y(v)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+${q.x.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="${q.outC.includes(i) ? 6 : 3.5}" fill="${q.outC.includes(i) ? 'var(--mag)' : 'var(--ink)'}"/>`).join('')}
+<text x="${L}" y="${H - 10}">1</text><text x="${W - R}" y="${H - 10}" text-anchor="end">${n}</text><text x="${(L + W - R) / 2}" y="${H - 10}" text-anchor="middle">Ordem da observação</text></svg></div>`;
+}
+
+function learnQ() {
+  ln = 0; toc = [];
+  const r = dRes, q = r && r.q;
+  if (!q) return emptyMsg('Digite pelo menos 2 valores na aba Estatística descritiva, na ordem em que foram medidos, para ver este tema.');
+  const n = r.n, m = r.mean, s = r.sdS, x = q.x;
+  let h = '';
+  h += card({id: 'q1', t: 'Variação: causas comuns e causas atribuíveis', tag: 'Conceito central do controle estatístico de processo',
+    what: 'Todo processo varia. <b>Causas comuns</b> (ou aleatórias) são as muitas pequenas fontes de variação sempre presentes. <b>Causas atribuíveis</b> (ou especiais) são perturbações identificáveis, como ferramenta desgastada, lote ruim de matéria-prima, máquina desregulada ou erro de operação.',
+    why: 'Um processo que opera só com causas comuns está <b>sob controle estatístico</b>: é estável e previsível. O gráfico de controle serve para detectar quando surge uma causa atribuível, para que ela seja investigada e eliminada.',
+    interp: `Seus ${n} valores são tratados como medições sucessivas de um processo, na ordem em que foram digitados. Montgomery define qualidade como inversamente proporcional à variabilidade: reduzir a variação é melhorar a qualidade.`,
+    warn: 'Se a ordem dos dados não for a ordem real de produção, as conclusões sobre estabilidade deste tema não valem.',
+    ref: [['mq', 'causas comuns e atribuíveis de variação; fundamentos do controle estatístico de processo'], ['sl', 'controle estatístico de processo e variação nos processos']]});
+  const lim = 12, mrRows = x.slice(0, lim).map((v, i) => [i + 1, fmt(v), i ? fmt(q.MR[i - 1]) : '—']);
+  if (n > lim) mrRows.push(['…', '…', '…']);
+  h += card({id: 'q2', t: 'Amplitude móvel', tag: 'Variação entre medições consecutivas',
+    what: 'Quando cada amostra tem uma única medida (medidas individuais), a variação de curto prazo é estimada pela diferença absoluta entre valores consecutivos: a amplitude móvel MR.',
+    why: 'Ela captura a variação natural de uma medição para a seguinte, sem ser inflada por mudanças lentas de nível. Por isso é a base dos limites do gráfico de medidas individuais.',
+    f: ['MR_i = \\left| x_i - x_{i-1} \\right| \\qquad \\overline{MR} = \\dfrac{\\sum_{i=2}^{n} MR_i}{n-1}'],
+    sym: [['MR_i', 'amplitude móvel na observação i'], ['\\overline{MR}', 'amplitude móvel média'], ['|\\;|', 'valor absoluto (sem sinal)']],
+    table: tbl(['i', 'x<sub>i</sub>', 'MR<sub>i</sub>'], mrRows, ['Σ', '', fmt(q.MR.reduce((a, b) => a + b, 0))]),
+    calc: [`\\overline{MR} = \\dfrac{${expand(q.MR.map(v => T(v)))}}{${n - 1}} = ${T(q.mrbar)}`],
+    res: `MR̄ = ${fmt(q.mrbar)}`,
+    ref: [['mq', 'gráfico de controle para medidas individuais e amplitude móvel (gráfico I-MR)']]});
+  const ratio = s / q.sigW;
+  h += card({id: 'q3', t: 'Desvio padrão do processo', tag: 'Variação natural de curto prazo',
+    what: 'O desvio padrão do processo é estimado dividindo MR̄ pela constante d₂. Para amplitudes calculadas com 2 valores, d₂ = 1,128.',
+    why: 'A constante d₂ é a relação, em uma distribuição normal, entre a amplitude média de amostras de tamanho 2 e σ. O resultado σ̂ representa a variação natural do processo e é usado nos limites de controle e no Cp e Cpk.',
+    f: ['\\hat{\\sigma} = \\dfrac{\\overline{MR}}{d_2} \\qquad d_2 = 1{,}128 \\;\\; (\\text{para } n = 2)'],
+    sym: [['\\hat{\\sigma}', 'estimativa do desvio padrão do processo (curto prazo)'], ['d_2', 'constante tabelada para amostras de tamanho 2']],
+    calc: [`\\hat{\\sigma} = \\dfrac{${T(q.mrbar)}}{1{,}128} = ${T(q.sigW)}`, `\\text{Comparação: } s = ${T(s)} \\;\\Rightarrow\\; s / \\hat{\\sigma} = ${T(ratio, 2)}`],
+    res: `σ̂ = ${fmt(q.sigW)}`,
+    interp: ratio > 1.3 ? `O desvio padrão geral s (${fmt(s)}) é ${fmt(ratio, 2)} vezes σ̂. Isso indica variação de longo prazo, como mudanças de nível ou tendência, além da variação natural.` : `s (${fmt(s)}) e σ̂ (${fmt(q.sigW)}) são parecidos, o que é esperado em um processo estável.`,
+    ref: [['mq', 'estimativa de σ a partir das amplitudes e a constante d₂']]});
+  h += card({id: 'q4', t: 'Limites de controle (3 sigma)', tag: 'Gráfico de controle de medidas individuais',
+    what: 'São as fronteiras da variação natural: a linha central (LC) fica na média e os limites ficam 3σ̂ acima (LCS) e abaixo (LCI). Em um processo estável e normal, 99,73% dos pontos ficam entre eles.',
+    why: 'Um ponto fora dos limites é tão improvável apenas com causas comuns (cerca de 3 em 1000) que é tratado como sinal de causa atribuível.',
+    f: ['LCS = \\bar{x} + 3\\hat{\\sigma} = \\bar{x} + 2{,}66\\,\\overline{MR}', 'LC = \\bar{x}', 'LCI = \\bar{x} - 3\\hat{\\sigma} = \\bar{x} - 2{,}66\\,\\overline{MR}'],
+    sym: [['LCS, LCI', 'limites de controle superior e inferior'], ['LC', 'linha central'], ['2{,}66', '3 ÷ 1,128']],
+    calc: [`LCS = ${T(m)} + 3\\cdot ${T(q.sigW)} = ${T(q.lcs)}`, `LC = ${T(m)}`, `LCI = ${T(m)} - 3\\cdot ${T(q.sigW)} = ${T(q.lci)}`],
+    table: ichart(q, m),
+    res: q.outC.length ? `${q.outC.length} ponto(s) fora: nº ${q.outC.map(i => i + 1).join(', ')}` : 'Nenhum ponto fora dos limites',
+    interp: q.outC.length ? `O processo <b>não está sob controle estatístico</b>: as observações nº ${q.outC.map(i => i + 1).join(', ')} indicam causa atribuível. Investigue o que mudou nesses momentos.` : 'Pelo critério de pontos além de 3σ, <b>não há evidência de causas atribuíveis</b>: a variação observada é compatível com causas comuns.',
+    warn: 'Limites de controle vêm do próprio processo (a voz do processo); limites de especificação vêm do projeto ou do cliente. Montgomery também recomenda observar padrões, como sequências de pontos do mesmo lado da linha central ou tendências (regras de sensibilização); aqui só é verificada a regra de pontos além de 3σ.',
+    ref: [['mq', 'limites de controle 3-sigma e regras de sensibilização (Western Electric)'], ['sl', 'gráficos de controle']]});
+  if (!q.spec) {
+    h += card({id: 'q5', t: 'Capacidade do processo', tag: 'Precisa dos limites de especificação',
+      what: 'A capacidade compara a variação natural do processo com a faixa de tolerância definida na especificação (LIE e LSE).',
+      why: 'Responde se o processo consegue produzir dentro da especificação, e quantos itens fora dela são esperados.',
+      warn: q.badSpec ? 'O LIE informado é maior ou igual ao LSE. Corrija os limites na aba Estatística descritiva.' : 'Informe o limite inferior (LIE) e/ou o superior (LSE) na aba Estatística descritiva para ver Cp, Cpk, Pp, Ppk e a fração fora da especificação.',
+      ref: [['mq', 'análise da capacidade do processo'], ['sl', 'capacidade do processo']]});
+    return h;
+  }
+  const both = q.hasL && q.hasU, minRef = both ? 1.33 : 1.25;
+  const capTxt = v => v >= minRef ? 'capaz' : v >= 1 ? 'marginalmente capaz' : 'não capaz';
+  h += card({id: 'q5', t: 'Capacidade do processo: Cp e Cpk', tag: 'Capacidade potencial e real',
+    what: 'Comparam a largura da especificação com a largura natural do processo (6σ̂). Cp mede o potencial, como se a média estivesse no centro da especificação; Cpk considera onde a média realmente está, usando o limite mais próximo.',
+    why: 'Indicam se o processo consegue atender à especificação. Cp alto com Cpk baixo mostra que o problema é a centralização, não a variação.',
+    f: ['C_p = \\dfrac{LSE - LIE}{6\\hat{\\sigma}}', 'C_{pu} = \\dfrac{LSE - \\bar{x}}{3\\hat{\\sigma}} \\qquad C_{pl} = \\dfrac{\\bar{x} - LIE}{3\\hat{\\sigma}} \\qquad C_{pk} = \\min(C_{pu},\\, C_{pl})'],
+    sym: [['LSE, LIE', 'limites superior e inferior de especificação'], ['6\\hat{\\sigma}', 'largura natural do processo'], ['C_{pu}, C_{pl}', 'capacidade em relação a cada limite']],
+    calc: [both ? `C_p = \\dfrac{${P(q.lse)} - ${P(q.lie)}}{6\\cdot ${T(q.sigW)}} = ${T(q.cp, 3)}` : 'C_p \\text{ exige os dois limites}',
+      ...(q.hasU ? [`C_{pu} = \\dfrac{${P(q.lse)} - ${P(m)}}{3\\cdot ${T(q.sigW)}} = ${T(q.cpu, 3)}`] : []),
+      ...(q.hasL ? [`C_{pl} = \\dfrac{${P(m)} - ${P(q.lie)}}{3\\cdot ${T(q.sigW)}} = ${T(q.cpl, 3)}`] : []),
+      `C_{pk} = ${T(q.cpk, 3)}`],
+    res: `${both ? 'Cp = ' + fmt(q.cp, 2) + ' · ' : ''}Cpk = ${fmt(q.cpk, 2)}`,
+    interp: `Com Cpk = ${fmt(q.cpk, 2)}, o processo é <b>${capTxt(q.cpk)}</b>. ${both && q.cp - q.cpk > 0.1 * q.cp ? `Como Cp (${fmt(q.cp, 2)}) é maior que Cpk, a média está deslocada; centralizar em ${fmt((q.lie + q.lse) / 2)} elevaria o Cpk até perto do Cp.` : both ? 'Cp e Cpk são próximos: o processo está bem centralizado.' : ''}`,
+    extra: [['Valores de referência', `Montgomery recomenda valores mínimos de 1,33 para processos existentes com especificação bilateral e 1,25 com especificação unilateral; para processos novos, os mínimos são maiores (1,50 e 1,45). Cpk = 1 significa que a média está a exatamente 3σ do limite mais próximo.`]],
+    warn: 'Os índices só são confiáveis se o processo estiver sob controle (passo anterior) e se os dados forem aproximadamente normais.',
+    ref: [['mq', 'razões de capacidade do processo Cp e Cpk e valores mínimos recomendados'], ['sl', 'capacidade do processo']]});
+  h += card({id: 'q6', t: 'Desempenho do processo: Pp e Ppk', tag: 'Variação total, de longo prazo',
+    what: 'Mesmas fórmulas de Cp e Cpk, mas usando o desvio padrão geral s de todos os dados, que inclui as variações de longo prazo.',
+    why: 'Comparar Ppk com Cpk mostra quanto se perde por instabilidade: se Ppk é bem menor que Cpk, o processo muda de nível ao longo do tempo.',
+    f: ['P_p = \\dfrac{LSE - LIE}{6s} \\qquad P_{pk} = \\min\\left(\\dfrac{LSE - \\bar{x}}{3s},\\; \\dfrac{\\bar{x} - LIE}{3s}\\right)'],
+    sym: [['s', 'desvio padrão de todos os dados (variação total)']],
+    calc: [...(both ? [`P_p = \\dfrac{${P(q.lse)} - ${P(q.lie)}}{6\\cdot ${T(s)}} = ${T(q.pp, 3)}`] : []), `P_{pk} = ${T(q.ppk, 3)}`],
+    res: `${both ? 'Pp = ' + fmt(q.pp, 2) + ' · ' : ''}Ppk = ${fmt(q.ppk, 2)}`,
+    interp: q.ppk < q.cpk * 0.85 ? `Ppk (${fmt(q.ppk, 2)}) é bem menor que Cpk (${fmt(q.cpk, 2)}): parte da variação vem de instabilidade ao longo do tempo.` : `Ppk (${fmt(q.ppk, 2)}) e Cpk (${fmt(q.cpk, 2)}) são parecidos, coerente com um processo estável.`,
+    warn: 'Montgomery discute as limitações de Pp e Ppk: quando o processo não está sob controle, nenhum índice consegue prever o desempenho futuro.',
+    ref: [['mq', 'índices de desempenho do processo Pp e Ppk']]});
+  h += card({id: 'q7', t: 'Fração fora da especificação', tag: 'Itens não conformes esperados',
+    what: 'Supondo distribuição normal com média x̄ e desvio padrão s, a fração de itens fora da especificação é a área da curva abaixo do LIE mais a área acima do LSE.',
+    why: 'Traduz a capacidade em algo concreto: a porcentagem e o número de peças defeituosas por milhão (ppm).',
+    f: ['p = P(X < LIE) + P(X > LSE) = \\Phi\\left(\\dfrac{LIE - \\bar{x}}{s}\\right) + \\left[1 - \\Phi\\left(\\dfrac{LSE - \\bar{x}}{s}\\right)\\right]', '\\text{ppm} = p \\times 10^6'],
+    sym: [['\\Phi(z)', 'área da normal padrão à esquerda de z (ver tema Distribuição normal)'], ['p', 'fração não conforme']],
+    calc: [...(q.hasL ? [`P(X < LIE) = \\Phi\\left(\\dfrac{${P(q.lie)} - ${P(m)}}{${T(s)}}\\right) = \\Phi(${T((q.lie - m) / s, 3)}) = ${T(q.pl, 6)}`] : []),
+      ...(q.hasU ? [`P(X > LSE) = 1 - \\Phi\\left(\\dfrac{${P(q.lse)} - ${P(m)}}{${T(s)}}\\right) = 1 - \\Phi(${T((q.lse - m) / s, 3)}) = ${T(q.pu, 6)}`] : []),
+      `p = ${T(q.pout, 6)} \\;\\Rightarrow\\; ${T(q.pout * 1e6, 0)} \\text{ ppm}`],
+    res: `${fmt(q.pout * 100, 3)}% fora · ${fmt(q.pout * 1e6, 0)} ppm`,
+    interp: `Em cada milhão de itens, espera-se cerca de ${fmt(q.pout * 1e6, 0)} fora da especificação, se o processo continuar como está.`,
+    extra: [['Ligação com Seis Sigma', 'Programas Seis Sigma, discutidos por Montgomery e por Slack, buscam reduzir a variação até que os limites de especificação fiquem a 6σ da média, o que leva a poucos defeitos por milhão mesmo com pequenos deslocamentos da média.']],
+    warn: 'O cálculo depende fortemente da suposição de normalidade, principalmente nas caudas. Com dados assimétricos, a fração real pode ser bem diferente.',
+    ref: [['mq', 'estimativa da fração não conforme com a distribuição normal'], ['mr', 'distribuição normal'], ['sl', 'Seis Sigma']]});
   return h;
 }
 
 function learnR() {
-  sn = 0;
+  ln = 0; toc = [];
   const R = rRes;
-  if (!R) return '<p class="hint">Informe pelo menos 3 pares na aba Correlação e regressão para ver as contas aqui.</p>';
+  if (!R) return emptyMsg('Informe pelo menos 3 pares na aba Correlação e regressão para ver as contas deste tema.');
   const {n, xs, ys, mx, my, a, b, r, r2, see, seb, t, p, sxx, syy, sxy, sse} = R;
-  const sx = xs.reduce((u, v) => u + v, 0), sy = ys.reduce((u, v) => u + v, 0);
+  const sx = xs.reduce((u, v) => u + v, 0), sy = ys.reduce((u, v) => u + v, 0), tq = tInv(0.975, n - 2);
   let h = '';
-  h += step('Médias de X e de Y',
-    '<p>Tudo na regressão é medido em relação ao centro dos dados, então começamos pelas médias de X e de Y.</p>',
-    ['\\bar{x} = \\dfrac{\\sum x_i}{n} \\qquad \\bar{y} = \\dfrac{\\sum y_i}{n}', `\\bar{x} = \\dfrac{${T(sx)}}{${n}} = ${T(mx)} \\qquad \\bar{y} = \\dfrac{${T(sy)}}{${n}} = ${T(my)}`],
-    `x̄ = <b>${fmt(mx)}</b> · ȳ = <b>${fmt(my)}</b>`);
+  h += card({id: 'r1', t: 'O modelo de regressão linear simples', tag: 'Ponto de partida',
+    what: 'O modelo supõe que Y varia em torno de uma reta em função de X. β₀ e β₁ são os parâmetros verdadeiros (desconhecidos) e ε é o erro aleatório, com média zero e variância σ². Os dados servem para estimar β₀ e β₁ por a e b.',
+    why: 'Permite medir o efeito de X sobre Y, prever Y e testar se a relação é real ou fruto do acaso. Antes das contas, olhe sempre o diagrama de dispersão (gráfico da aba Correlação e regressão) para ver se uma reta faz sentido.',
+    f: ['Y = \\beta_0 + \\beta_1 X + \\varepsilon \\qquad \\hat{y} = a + b\\,x'],
+    sym: [['\\beta_0, \\beta_1', 'intercepto e inclinação verdadeiros'], ['\\varepsilon', 'erro aleatório'], ['a, b', 'estimativas de β₀ e β₁ calculadas com os dados'], ['\\hat{y}', 'valor previsto de Y']],
+    pre: `<p>Você informou ${n} pares (x, y).</p>`,
+    ref: [['mr', 'modelo de regressão linear simples'], ['mq', 'diagrama de dispersão como ferramenta da qualidade']]});
+  h += card({id: 'r2', t: 'Médias de X e de Y', tag: 'Centro dos dados',
+    what: 'As médias de cada variável. O ponto (x̄, ȳ) é o centro de gravidade da nuvem de pontos.',
+    why: 'A reta de mínimos quadrados sempre passa por (x̄, ȳ), e todas as somas seguintes são medidas em relação a essas médias.',
+    f: ['\\bar{x} = \\dfrac{\\sum x_i}{n} \\qquad \\bar{y} = \\dfrac{\\sum y_i}{n}'],
+    calc: [`\\bar{x} = \\dfrac{${T(sx)}}{${n}} = ${T(mx)}`, `\\bar{y} = \\dfrac{${T(sy)}}{${n}} = ${T(my)}`],
+    res: `x̄ = ${fmt(mx)} · ȳ = ${fmt(my)}`});
   const lim = 10, rows = xs.slice(0, lim).map((x, i) => [fmt(x), fmt(ys[i]), fmt((x - mx) ** 2), fmt((ys[i] - my) ** 2), fmt((x - mx) * (ys[i] - my))]);
   if (n > lim) rows.push(['…', '…', '…', '…', '…']);
-  h += step('Somas dos quadrados e dos produtos',
-    `<p>S<sub>xx</sub> mede a variação de X, S<sub>yy</sub> a variação de Y e S<sub>xy</sub> mede como X e Y variam juntos: o produto (x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ) é positivo quando os dois estão do mesmo lado da média e negativo quando estão em lados opostos.</p>${tbl(['x<sub>i</sub>', 'y<sub>i</sub>', '(x<sub>i</sub> − x̄)²', '(y<sub>i</sub> − ȳ)²', '(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)'], rows, ['Σ', '', fmt(sxx), fmt(syy), fmt(sxy)])}`,
-    ['S_{xx} = \\sum (x_i-\\bar{x})^2 \\qquad S_{yy} = \\sum (y_i-\\bar{y})^2 \\qquad S_{xy} = \\sum (x_i-\\bar{x})(y_i-\\bar{y})',
-      `S_{xx} = ${T(sxx)} \\qquad S_{yy} = ${T(syy)} \\qquad S_{xy} = ${T(sxy)}`]);
-  h += step('Inclinação da reta (b)',
-    '<p>O método dos mínimos quadrados escolhe a reta que torna mínima a soma dos erros ao quadrado. A inclinação b diz quanto Y muda, em média, quando X aumenta 1 unidade.</p>',
-    ['b = \\dfrac{S_{xy}}{S_{xx}}', `b = \\dfrac{${T(sxy)}}{${T(sxx)}} = ${T(b)}`], `b = <b>${fmt(b)}</b>`);
-  h += step('Intercepto (a) e equação da reta',
-    '<p>A reta de mínimos quadrados sempre passa pelo ponto (x̄, ȳ). Daí sai o intercepto a, que é o valor previsto de Y quando X = 0.</p>',
-    ['a = \\bar{y} - b\\,\\bar{x}', `a = ${T(my)} - ${P(b)}\\cdot ${P(mx)} = ${T(a)}`, `\\hat{y} = ${T(a)} ${b < 0 ? '-' : '+'} ${T(Math.abs(b))}\\,x`],
-    `ŷ = <b>${fmt(a)} ${b < 0 ? '−' : '+'} ${fmt(Math.abs(b))}·x</b>`);
-  h += step('Correlação (r) e coeficiente de determinação (R²)',
-    '<p>O coeficiente de Pearson r vai de −1 a 1: perto de 1 é uma relação linear crescente forte, perto de −1 é decrescente forte e perto de 0 não há relação linear. R² = r² é a fração da variação de Y explicada pela reta.</p>',
-    ['r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}\\,S_{yy}}} \\qquad R^2 = r^2', `r = \\dfrac{${T(sxy)}}{\\sqrt{${T(sxx)}\\cdot ${T(syy)}}} = ${T(r)}`, `R^2 = ${P(r)}^2 = ${T(r2)} = ${T(r2 * 100, 2)}\\%`],
-    `r = <b>${fmt(r)}</b> · R² = <b>${fmt(r2 * 100, 2)}%</b>`);
-  h += step('Erro padrão da estimativa e da inclinação',
-    '<p>A soma dos quadrados dos erros (SQE) é o que a reta não consegue explicar. Dividindo por n − 2 graus de liberdade (dois parâmetros estimados: a e b) e tirando a raiz, temos o erro típico das previsões (s<sub>e</sub>). Dele sai o erro padrão da inclinação.</p>',
-    ['SQE = S_{yy} - b\\,S_{xy} \\qquad s_e = \\sqrt{\\dfrac{SQE}{n-2}} \\qquad EP(b) = \\dfrac{s_e}{\\sqrt{S_{xx}}}',
-      `SQE = ${T(syy)} - ${P(b)}\\cdot ${P(sxy)} = ${T(sse)}`,
-      `s_e = \\sqrt{\\dfrac{${T(sse)}}{${n}-2}} = ${T(see)} \\qquad EP(b) = \\dfrac{${T(see)}}{\\sqrt{${T(sxx)}}} = ${T(seb)}`],
-    `s<sub>e</sub> = <b>${fmt(see)}</b> · EP(b) = <b>${fmt(seb)}</b>`);
-  h += step('Teste t da inclinação',
-    `<p>Testamos a hipótese nula H<sub>0</sub>: b = 0 (X não tem relação linear com Y). A estatística t segue a distribuição t de Student com n − 2 graus de liberdade. O valor p é a probabilidade de obter um |t| tão grande quanto este se H<sub>0</sub> fosse verdadeira. ${p < 0.05 ? 'Como p &lt; 0,05, rejeitamos H<sub>0</sub>: a relação é significativa a 5%.' : 'Como p ≥ 0,05, não rejeitamos H<sub>0</sub> a 5%.'}</p>`,
-    ['t = \\dfrac{b}{EP(b)} \\qquad gl = n - 2 \\qquad p = 2\\,P\\left(T_{gl} \\ge |t|\\right)', `t = \\dfrac{${T(b)}}{${T(seb)}} = ${T(t)} \\qquad gl = ${n - 2}`],
-    `t = <b>${fmt(t)}</b> · p = <b>${pfmt(p)}</b>`);
+  h += card({id: 'r3', t: 'Somas dos quadrados e dos produtos cruzados', tag: 'Notação de Montgomery e Runger',
+    what: 'Sxx mede a variação de X, Syy a variação de Y e Sxy mede como X e Y variam juntos.',
+    why: 'O produto (xᵢ − x̄)(yᵢ − ȳ) é positivo quando os dois estão do mesmo lado das suas médias e negativo quando estão em lados opostos. Somado, Sxy mostra a direção da relação. Essas três somas alimentam todas as fórmulas seguintes.',
+    f: ['S_{xx} = \\sum (x_i-\\bar{x})^2 \\qquad S_{yy} = \\sum (y_i-\\bar{y})^2', 'S_{xy} = \\sum (x_i-\\bar{x})(y_i-\\bar{y})'],
+    sym: [['S_{xx}, S_{yy}', 'somas dos quadrados de X e de Y'], ['S_{xy}', 'soma dos produtos cruzados']],
+    table: tbl(['x<sub>i</sub>', 'y<sub>i</sub>', '(x<sub>i</sub> − x̄)²', '(y<sub>i</sub> − ȳ)²', '(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)'], rows, ['Σ', '', fmt(sxx), fmt(syy), fmt(sxy)]),
+    res: `Sxx = ${fmt(sxx)} · Syy = ${fmt(syy)} · Sxy = ${fmt(sxy)}`,
+    interp: `Sxy é ${sxy >= 0 ? 'positivo' : 'negativo'}: quando X está acima da média, Y tende a estar ${sxy >= 0 ? 'acima' : 'abaixo'} da média.`,
+    ref: [['mr', 'estimadores de mínimos quadrados na regressão linear simples']]});
+  h += card({id: 'r4', t: 'Inclinação da reta (b)', tag: 'Método dos mínimos quadrados',
+    what: 'A inclinação estimada b diz quanto Y muda, em média, quando X aumenta uma unidade.',
+    why: 'É o número que quantifica o efeito de X sobre Y, na unidade de Y por unidade de X.',
+    f: ['b = \\dfrac{S_{xy}}{S_{xx}}'],
+    calc: [`b = \\dfrac{${T(sxy)}}{${T(sxx)}} = ${T(b)}`], res: `b = ${fmt(b)}`,
+    interp: `Cada unidade a mais em X está associada a uma mudança média de ${fmt(b)} em Y.`,
+    extra: [['De onde vem essa fórmula?', 'Entre todas as retas possíveis, o método dos mínimos quadrados escolhe a que torna mínima a soma dos quadrados dos resíduos, Σ(yᵢ − ŷᵢ)². Derivando essa soma em relação a a e b e igualando a zero, obtêm-se as equações normais, cuja solução são as fórmulas de b e de a.']],
+    ref: [['mr', 'método dos mínimos quadrados e equações normais']]});
+  h += card({id: 'r5', t: 'Intercepto (a) e equação da reta', tag: 'Reta ajustada',
+    what: 'O intercepto a é o valor previsto de Y quando X = 0. Com a e b, a reta ajustada está completa.',
+    why: 'A equação permite calcular a previsão de Y para qualquer X dentro da faixa observada.',
+    f: ['a = \\bar{y} - b\\,\\bar{x}'],
+    calc: [`a = ${T(my)} - ${P(b)}\\cdot ${P(mx)} = ${T(a)}`, `\\hat{y} = ${T(a)} ${b < 0 ? '-' : '+'} ${T(Math.abs(b))}\\,x`],
+    res: `ŷ = ${fmt(a)} ${b < 0 ? '−' : '+'} ${fmt(Math.abs(b))}·x`,
+    warn: `Só interprete o intercepto se X = 0 estiver dentro ou perto da faixa observada (${fmt(Math.min(...xs))} a ${fmt(Math.max(...xs))}); caso contrário, ele é só um ajuste matemático.`});
+  h += card({id: 'r6', t: 'Correlação (r) e coeficiente de determinação (R²)', tag: 'Força da relação linear',
+    what: 'O coeficiente de correlação de Pearson r vai de −1 a 1 e mede a força e a direção da relação linear. R² = r² é a fração da variação de Y explicada pela reta.',
+    why: 'b diz o tamanho do efeito; r e R² dizem quão bem a reta descreve os dados.',
+    f: ['r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}\\,S_{yy}}} \\qquad R^2 = r^2 = 1 - \\dfrac{SQE}{S_{yy}}'],
+    sym: [['r', 'correlação: perto de 1 ou −1 é forte, perto de 0 é fraca'], ['R^2', 'proporção da variação de Y explicada por X']],
+    calc: [`r = \\dfrac{${T(sxy)}}{\\sqrt{${T(sxx)}\\cdot ${T(syy)}}} = ${T(r)}`, `R^2 = ${P(r)}^2 = ${T(r2)} = ${T(r2 * 100, 2)}\\%`],
+    res: `r = ${fmt(r)} · R² = ${fmt(r2 * 100, 2)}%`,
+    interp: `A reta explica ${fmt(r2 * 100, 1)}% da variação de Y; os outros ${fmt(100 - r2 * 100, 1)}% vêm de fatores não incluídos no modelo ou de variação aleatória.`,
+    warn: 'r mede apenas relação linear: uma relação curva forte pode ter r baixo. Um único ponto atípico também pode mudar r bastante. E correlação não prova causa.',
+    ref: [['mr', 'coeficiente de correlação e coeficiente de determinação']]});
+  const rl = 8, res = xs.slice(0, rl).map((x, i) => { const yh = a + b * x; return [fmt(x), fmt(ys[i]), fmt(yh), fmt(ys[i] - yh)]; });
+  if (n > rl) res.push(['…', '…', '…', '…']);
+  h += card({id: 'r7', t: 'Resíduos e erro padrão', tag: 'Qualidade do ajuste',
+    what: 'O resíduo é a diferença entre o valor observado e o previsto pela reta. A soma dos quadrados dos resíduos (SQE) é a variação que a reta não explica.',
+    why: 'Dela sai s_e, o erro típico das previsões, e o erro padrão da inclinação, usado no teste e no intervalo de confiança.',
+    f: ['e_i = y_i - \\hat{y}_i \\qquad SQE = \\sum e_i^2 = S_{yy} - b\\,S_{xy}', 's_e = \\hat{\\sigma} = \\sqrt{\\dfrac{SQE}{n-2}} \\qquad EP(b) = \\dfrac{s_e}{\\sqrt{S_{xx}}}'],
+    sym: [['e_i', 'resíduo da observação i'], ['n-2', 'graus de liberdade (dois parâmetros estimados: a e b)'], ['EP(b)', 'erro padrão da inclinação']],
+    table: tbl(['x<sub>i</sub>', 'y<sub>i</sub>', 'ŷ<sub>i</sub>', 'e<sub>i</sub>'], res),
+    calc: [`SQE = ${T(syy)} - ${P(b)}\\cdot ${P(sxy)} = ${T(sse)}`, `s_e = \\sqrt{\\dfrac{${T(sse)}}{${n}-2}} = ${T(see)}`, `EP(b) = \\dfrac{${T(see)}}{\\sqrt{${T(sxx)}}} = ${T(seb)}`],
+    res: `s_e = ${fmt(see)} · EP(b) = ${fmt(seb)}`,
+    interp: `As previsões da reta erram, tipicamente, cerca de ${fmt(see)} unidades de Y.`,
+    warn: 'Os resíduos devem parecer aleatórios, sem padrão. Se formarem curva ou funil, o modelo linear com variância constante não é adequado.',
+    ref: [['mr', 'estimativa de σ², análise de resíduos e adequação do modelo']]});
+  h += card({id: 'r8', t: 'Teste t da inclinação', tag: 'A relação é estatisticamente significativa?',
+    what: 'Um teste de hipótese que verifica se a inclinação verdadeira β₁ pode ser zero, isto é, se X não tem relação linear com Y.',
+    why: 'Uma amostra pode mostrar uma inclinação diferente de zero só por acaso. O teste mede se o b encontrado é grande demais para ser acaso.',
+    f: ['H_0: \\beta_1 = 0 \\qquad H_1: \\beta_1 \\neq 0', 't_0 = \\dfrac{b}{EP(b)} \\qquad gl = n-2 \\qquad p = 2\\,P\\left(T_{n-2} \\ge |t_0|\\right)', '\\text{Rejeita } H_0 \\text{ se } |t_0| > t_{0{,}025;\\,n-2} \\text{ (ou } p < 0{,}05)'],
+    sym: [['H_0, H_1', 'hipótese nula e alternativa'], ['t_0', 'estatística de teste'], ['p', 'valor p: probabilidade de um |t| tão grande se H₀ fosse verdadeira']],
+    calc: [`t_0 = \\dfrac{${T(b)}}{${T(seb)}} = ${T(t)}`, `t_{0{,}025;\\,${n - 2}} = ${T(tq)} \\qquad |t_0| = ${T(Math.abs(t))} ${Math.abs(t) > tq ? '>' : '\\le'} ${T(tq)}`],
+    res: `t = ${fmt(t)} · p = ${pfmt(p)}`,
+    interp: p < 0.05 ? `Como p < 0,05, <b>rejeitamos H₀</b>: há evidência de relação linear entre X e Y ao nível de 5%.` : `Como p ≥ 0,05, <b>não rejeitamos H₀</b>: os dados não mostram evidência suficiente de relação linear ao nível de 5%.`,
+    warn: 'Significância estatística não é o mesmo que importância prática: com muitos dados, efeitos pequenos ficam significativos.',
+    ref: [['mr', 'testes de hipóteses na regressão linear simples (teste t para a inclinação)']]});
+  h += card({id: 'r9', t: 'Intervalo de confiança da inclinação', tag: 'Precisão do efeito estimado',
+    what: 'Uma faixa que, com 95% de confiança, contém a inclinação verdadeira β₁.',
+    why: 'Mostra o tamanho plausível do efeito de X sobre Y, e não só se ele existe.',
+    f: ['b \\pm t_{0{,}025;\\,n-2}\\cdot EP(b)'],
+    calc: [`${T(b)} \\pm ${T(tq)}\\cdot ${T(seb)} = ${T(b)} \\pm ${T(tq * seb)}`, `\\left[\\,${T(b - tq * seb)}\\;;\\;${T(b + tq * seb)}\\,\\right]`],
+    res: `β₁ entre ${fmt(b - tq * seb)} e ${fmt(b + tq * seb)}`,
+    interp: (b - tq * seb) * (b + tq * seb) > 0 ? 'O intervalo não contém zero, coerente com a relação significativa do teste t.' : 'O intervalo contém zero, coerente com a relação não significativa do teste t.',
+    ref: [['mr', 'intervalos de confiança para a inclinação e o intercepto']]});
   const xp = num(st.rx);
-  if (isFinite(xp)) h += step('Previsão',
-    '<p>Para prever Y, basta colocar o valor de X na equação da reta. Previsões fora do intervalo de X observado (extrapolação) são menos confiáveis.</p>',
-    ['\\hat{y} = a + b\\,x', `\\hat{y} = ${T(a)} + ${P(b)}\\cdot ${P(xp)} = ${T(a + b * xp)}`], `ŷ = <b>${fmt(a + b * xp)}</b>`);
+  if (isFinite(xp)) {
+    const inR = xp >= Math.min(...xs) && xp <= Math.max(...xs);
+    h += card({id: 'r10', t: 'Previsão', tag: 'Usando a reta',
+      what: 'O valor previsto de Y para um X escolhido, obtido substituindo X na equação da reta.',
+      why: 'É a aplicação prática do modelo: estimar custo, tempo, consumo ou outro resultado a partir de X.',
+      f: ['\\hat{y} = a + b\\,x'], calc: [`\\hat{y} = ${T(a)} + ${P(b)}\\cdot ${P(xp)} = ${T(a + b * xp)}`],
+      res: `ŷ = ${fmt(a + b * xp)} para x = ${fmt(xp)}`,
+      interp: inR ? `x = ${fmt(xp)} está dentro da faixa observada, então a previsão é uma interpolação.` : `x = ${fmt(xp)} está fora da faixa observada (${fmt(Math.min(...xs))} a ${fmt(Math.max(...xs))}): é uma extrapolação, menos confiável.`,
+      ref: [['mr', 'previsão de novas observações']]});
+  }
   return h;
 }
 
 function learnN() {
-  sn = 0;
+  ln = 0; toc = [];
   const N = nRes;
-  if (!N) return '<p class="hint">Preencha corretamente a aba Distribuição normal para ver as contas aqui.</p>';
+  if (!N) return emptyMsg('Preencha corretamente a aba Distribuição normal para ver as contas deste tema.');
   const {mu, sd, a, b, mode} = N;
   let h = '';
-  h += step('O modelo normal',
-    '<p>A distribuição normal tem forma de sino e é simétrica em torno da média μ, que também é a mediana e a moda. O desvio padrão σ controla a largura do sino. A probabilidade de X cair num intervalo é a área sob a curva nesse intervalo, e a área total é 1.</p>',
-    ['f(x) = \\dfrac{1}{\\sigma\\sqrt{2\\pi}}\\; e^{-\\frac{1}{2}\\left(\\frac{x-\\mu}{\\sigma}\\right)^2}',
-      `f(x) = \\dfrac{1}{${T(sd)}\\sqrt{2\\pi}}\\; e^{-\\frac{1}{2}\\left(\\frac{x-${P(mu)}}{${T(sd)}}\\right)^2}`]);
-  h += step('Regra empírica (68 – 95 – 99,7)',
-    `<p>Em qualquer distribuição normal, cerca de 68,27% dos valores ficam a até 1 desvio padrão da média, 95,45% a até 2 e 99,73% a até 3. Com os seus parâmetros:</p>${chips([1, 2, 3].map((k, i) => `μ ± ${k}σ: ${fmt(mu - k * sd)} a ${fmt(mu + k * sd)} → ${['68,27', '95,45', '99,73'][i]}%`))}`,
-    []);
+  h += card({id: 'n1', t: 'O modelo normal', tag: 'A curva em forma de sino',
+    what: 'A distribuição normal é simétrica em torno da média μ, que também é a mediana e a moda. O desvio padrão σ controla a largura. A probabilidade de X cair num intervalo é a área sob a curva nesse intervalo, e a área total é 1.',
+    why: 'Descreve bem muitas medidas naturais e industriais (dimensões de peças, pesos, erros de medição) e é a base dos intervalos de confiança, dos limites 3σ e da capacidade do processo.',
+    f: ['f(x) = \\dfrac{1}{\\sigma\\sqrt{2\\pi}}\\; e^{-\\frac{1}{2}\\left(\\frac{x-\\mu}{\\sigma}\\right)^2} \\qquad X \\sim N(\\mu,\\, \\sigma^2)'],
+    sym: [['\\mu', 'média da distribuição'], ['\\sigma', 'desvio padrão'], ['f(x)', 'densidade (altura da curva), não é probabilidade']],
+    calc: [`f(x) = \\dfrac{1}{${T(sd)}\\sqrt{2\\pi}}\\; e^{-\\frac{1}{2}\\left(\\frac{x-${P(mu)}}{${T(sd)}}\\right)^2}`],
+    res: `X ~ N(${fmt(mu)}; ${fmt(sd)}²)`,
+    ref: [['mr', 'distribuição normal']]});
+  h += card({id: 'n2', t: 'Regra empírica: 68 – 95 – 99,7', tag: 'Referência rápida',
+    what: 'Em qualquer distribuição normal, cerca de 68,27% dos valores ficam a até 1σ da média, 95,45% a até 2σ e 99,73% a até 3σ.',
+    why: 'Dá uma noção imediata da faixa dos valores sem consultar tabela. Os 99,73% explicam por que os gráficos de controle usam limites de 3σ.',
+    pre: chips([1, 2, 3].map((k, i) => `μ ± ${k}σ: ${fmt(mu - k * sd)} a ${fmt(mu + k * sd)} → ${['68,27', '95,45', '99,73'][i]}%`)),
+    ref: [['mq', 'limites 3-sigma e a distribuição normal']]});
   if (mode === 'inv') {
     const {p, z, x} = N;
-    h += step('Encontrar z pela probabilidade',
-      '<p>Aqui o caminho é o inverso: conhecemos a área à esquerda (p) e queremos o ponto z da normal padrão que deixa essa área abaixo dele. É o mesmo que procurar o valor de dentro da tabela da normal. O app calcula Φ<sup>−1</sup> numericamente.</p>',
-      ['z = \\Phi^{-1}(p)', `z = \\Phi^{-1}(${T(p)}) = ${T(z)}`], `z = <b>${fmt(z, 4)}</b>`);
-    h += step('Voltar para a escala original',
-      '<p>Desfazemos a padronização: multiplicamos z pelo desvio padrão e somamos a média.</p>',
-      ['x = \\mu + z\\,\\sigma', `x = ${T(mu)} + ${P(z)}\\cdot ${T(sd)} = ${T(x)}`],
-      `${fmt(p * 100, 2)}% dos valores ficam abaixo de <b>${fmt(x)}</b>`);
+    h += card({id: 'n3', t: 'Encontrar z a partir da probabilidade', tag: 'Problema inverso',
+      what: 'Conhecemos a área à esquerda (p) e queremos o ponto z da normal padrão que deixa essa área abaixo dele.',
+      why: 'Serve para definir metas e limites, como “qual valor só 5% superam?”. Equivale a procurar o valor de dentro da tabela da normal e ler o z na margem.',
+      f: ['z = \\Phi^{-1}(p)'], sym: [['\\Phi^{-1}', 'inversa da função acumulada da normal padrão']],
+      calc: [`z = \\Phi^{-1}(${T(p)}) = ${T(z)}`], res: `z = ${fmt(z)}`,
+      ref: [['mr', 'distribuição normal padrão e uso da tabela']]});
+    h += card({id: 'n4', t: 'Voltar para a escala original', tag: 'Desfazer a padronização',
+      what: 'Multiplica-se z pelo desvio padrão e soma-se a média.', why: 'Transforma o resultado da normal padrão de volta para a unidade do problema.',
+      f: ['x = \\mu + z\\,\\sigma'], calc: [`x = ${T(mu)} + ${P(z)}\\cdot ${T(sd)} = ${T(x)}`],
+      res: `x = ${fmt(x)}`, interp: `${fmt(p * 100, 2)}% dos valores ficam abaixo de ${fmt(x)} e ${fmt(100 - p * 100, 2)}% ficam acima.`});
     return h;
   }
   const {za, zb, prob} = N, two = mode === 'in' || mode === 'out';
-  h += step('Padronizar: calcular z',
-    '<p>O escore z diz quantos desvios padrão um valor está acima (z positivo) ou abaixo (z negativo) da média. Com essa transformação, qualquer normal vira a normal padrão Z, com μ = 0 e σ = 1, e podemos usar uma única tabela ou função Φ.</p>',
-    ['z = \\dfrac{x - \\mu}{\\sigma}', `z_a = \\dfrac{${P(a)} - ${P(mu)}}{${T(sd)}} = ${T(za)}`, ...(two ? [`z_b = \\dfrac{${P(b)} - ${P(mu)}}{${T(sd)}} = ${T(zb)}`] : [])],
-    two ? `z<sub>a</sub> = <b>${fmt(za)}</b> · z<sub>b</sub> = <b>${fmt(zb)}</b>` : `z = <b>${fmt(za)}</b>`);
+  h += card({id: 'n3', t: 'Padronizar: calcular z', tag: 'Transformação para a normal padrão',
+    what: 'O escore z diz quantos desvios padrão um valor está acima (z positivo) ou abaixo (z negativo) da média.',
+    why: 'Com essa transformação, qualquer normal vira a normal padrão Z, com μ = 0 e σ = 1, e basta uma única tabela ou função Φ para calcular probabilidades.',
+    f: ['z = \\dfrac{x - \\mu}{\\sigma} \\qquad Z \\sim N(0,\\,1)'], sym: [['z', 'valor padronizado'], ['Z', 'variável normal padrão']],
+    calc: [`z_a = \\dfrac{${P(a)} - ${P(mu)}}{${T(sd)}} = ${T(za)}`, ...(two ? [`z_b = \\dfrac{${P(b)} - ${P(mu)}}{${T(sd)}} = ${T(zb)}`] : [])],
+    res: two ? `z_a = ${fmt(za)} · z_b = ${fmt(zb)}` : `z = ${fmt(za)}`,
+    interp: `${fmt(a)} está ${fmt(Math.abs(za), 2)} desvio(s) padrão ${za >= 0 ? 'acima' : 'abaixo'} da média.`,
+    ref: [['mr', 'padronização e distribuição normal padrão']]});
   const F = {
     le: [`P(X \\le ${T(a)}) = P(Z \\le ${T(za)}) = \\Phi(${T(za)}) = ${T(prob, 6)}`],
     ge: [`P(X \\ge ${T(a)}) = 1 - \\Phi(${T(za)}) = 1 - ${T(Phi(za), 6)} = ${T(prob, 6)}`],
     in: [`P(${T(a)} \\le X \\le ${T(b)}) = \\Phi(${T(zb)}) - \\Phi(${T(za)})`, `= ${T(Phi(zb), 6)} - ${T(Phi(za), 6)} = ${T(prob, 6)}`],
     out: [`P(X \\le ${T(a)}) + P(X \\ge ${T(b)}) = \\Phi(${T(za)}) + \\left[1 - \\Phi(${T(zb)})\\right]`, `= ${T(Phi(za), 6)} + ${T(1 - Phi(zb), 6)} = ${T(prob, 6)}`]
   }[mode];
-  const txt = {
-    le: 'Φ(z) já é a área à esquerda de z, então P(X ≤ a) = Φ(z<sub>a</sub>).',
-    ge: 'A área à direita é o que sobra da área total 1 depois de tirar a área à esquerda.',
-    in: 'A área entre a e b é a área à esquerda de b menos a área à esquerda de a.',
-    out: 'A área fora do intervalo é a cauda esquerda de a mais a cauda direita de b.'
-  }[mode];
-  h += step('Calcular a probabilidade',
-    `<p>Φ(z) é a função de distribuição acumulada da normal padrão: a área sob a curva à esquerda de z, a mesma informação da tabela Z dos livros. Essa integral não tem fórmula fechada, por isso o app a calcula numericamente com precisão de pelo menos 6 casas decimais. ${txt}</p>`,
-    ['\\Phi(z) = P(Z \\le z) = \\dfrac{1}{\\sqrt{2\\pi}}\\int_{-\\infty}^{z} e^{-t^2/2}\\,dt', ...F],
-    `Probabilidade = <b>${fmt(prob * 100, 2)}%</b>`);
+  const txt = {le: 'Φ(z) já é a área à esquerda de z.', ge: 'A área à direita é o que sobra da área total 1 depois de tirar a área à esquerda.', in: 'A área entre a e b é a área à esquerda de b menos a área à esquerda de a.', out: 'A área fora do intervalo é a cauda esquerda de a mais a cauda direita de b.'}[mode];
+  h += card({id: 'n4', t: 'Calcular a probabilidade', tag: 'Área sob a curva',
+    what: 'Φ(z) é a função de distribuição acumulada da normal padrão: a área sob a curva à esquerda de z, a mesma informação da tabela Z dos livros. ' + txt,
+    why: 'Transforma a pergunta “qual a chance de X estar nesta faixa?” em uma conta de áreas.',
+    f: ['\\Phi(z) = P(Z \\le z) = \\dfrac{1}{\\sqrt{2\\pi}}\\int_{-\\infty}^{z} e^{-t^2/2}\\,dt', ...{le: ['P(X \\le a) = \\Phi(z_a)'], ge: ['P(X \\ge a) = 1 - \\Phi(z_a)'], in: ['P(a \\le X \\le b) = \\Phi(z_b) - \\Phi(z_a)'], out: ['P(X \\le a) + P(X \\ge b) = \\Phi(z_a) + 1 - \\Phi(z_b)']}[mode]],
+    sym: [['\\Phi(z)', 'área à esquerda de z na normal padrão']],
+    calc: F, res: `Probabilidade = ${fmt(prob * 100, 2)}%`,
+    interp: `Em cada 100 observações, espera-se cerca de ${fmt(prob * 100, 1)} na região calculada.`,
+    warn: 'A integral de Φ não tem fórmula fechada: o app a calcula numericamente, com precisão de pelo menos 6 casas decimais. O resultado só vale se a variável for de fato aproximadamente normal.',
+    ref: [['mr', 'cálculo de probabilidades com a distribuição normal']]});
+  h += card({id: 'n5', t: 'Aplicação em qualidade: fração não conforme', tag: 'Ligação com o controle de qualidade',
+    what: 'Se a e b forem os limites de especificação de uma característica normal, a área fora de [a; b] é a fração de itens não conformes.',
+    why: 'É assim que se estima quantas peças por milhão (ppm) ficarão fora da especificação, a base da análise de capacidade.',
+    calc: mode === 'out' ? [`p = ${T(prob, 6)} \\;\\Rightarrow\\; ${T(prob * 1e6, 0)} \\text{ ppm}`] : [],
+    interp: mode === 'out' ? `Com a = ${fmt(a)} e b = ${fmt(b)} como limites de especificação, espera-se ${fmt(prob * 100, 3)}% de itens não conformes (${fmt(prob * 1e6, 0)} ppm).` : 'Escolha a opção “P(X ≤ a ou X ≥ b)” na aba Distribuição normal, com a = LIE e b = LSE, para calcular a fração não conforme.',
+    ref: [['mq', 'distribuição normal e fração não conforme'], ['sl', 'especificações e conformidade']]});
   return h;
 }
 
+const TOPICS = {
+  d: {c: 'g1', t: 'Estatística descritiva', f: learnD, intro: '<p>A estatística descritiva resume um conjunto de dados em poucos números. O roteiro segue a ordem natural: organizar os dados, medir o centro, a posição e a dispersão, avaliar a forma e, por fim, generalizar para a população com o intervalo de confiança.</p>'},
+  q: {c: 'g6', t: 'Qualidade do processo', f: learnQ, intro: '<p>Aqui os dados da aba Estatística descritiva são vistos como medições de um processo ao longo do tempo, como no controle estatístico de processo (CEP). A pergunta muda de “qual é a média?” para “o processo é estável e atende à especificação?”. Primeiro se verifica a estabilidade; só depois faz sentido avaliar a capacidade.</p>'},
+  r: {c: 'g2', t: 'Correlação e regressão', f: learnR, intro: '<p>A regressão linear simples investiga se uma variável X ajuda a explicar e prever outra variável Y. O roteiro vai do modelo às contas da reta, mede a qualidade do ajuste e termina com testes e previsões.</p>'},
+  n: {c: 'g4', t: 'Distribuição normal', f: learnN, intro: '<p>A distribuição normal é o modelo de probabilidade mais usado em engenharia e qualidade. O roteiro mostra o modelo, a padronização para z e o cálculo das áreas que correspondem às probabilidades.</p>'}
+};
 function renderL() {
-  $('l-d').innerHTML = learnD();
-  $('l-r').innerHTML = learnR();
-  $('l-n').innerHTML = learnN();
+  const lt = TOPICS[st.lt] ? st.lt : 'd', tp = TOPICS[lt];
+  for (const b of document.querySelectorAll('[data-lt]')) b.setAttribute('aria-pressed', b.dataset.lt === lt);
+  const body = tp.f();
+  $('l-body').innerHTML = `<div class="topic ${tp.c}"><div class="tintro"><h2>${tp.t}</h2>${tp.intro}${toc.length ? `<p class="sub">Roteiro deste tema</p><ol class="toc">${toc.map((t, i) => `<li><button data-go="${t[0]}"><b>${i + 1}</b>${t[1]}</button></li>`).join('')}</ol>` : ''}</div>${body}</div>`;
 }
-for (const b of document.querySelectorAll('[data-j]')) b.addEventListener('click', () => {
-  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $(b.dataset.j).parentElement.scrollIntoView({behavior: smooth ? 'smooth' : 'auto'});
+const smoothB = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+for (const b of document.querySelectorAll('[data-lt]')) b.addEventListener('click', () => { st.lt = b.dataset.lt; save(); renderL(); });
+$('l-body').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) $(b.dataset.go).scrollIntoView({behavior: smoothB()}); });
+
+/* ---------- RESUMO ---------- */
+const LBL = {ok: 'Conclusão', warn: 'Atenção', info: 'Observação'};
+const claims = a => `<h3 class="sh">O que os cálculos mostram</h3><ul class="claims">${a.filter(Boolean).map(c => `<li class="c${c[0]}"><em>${LBL[c[0]]}</em><span>${c[1]}</span></li>`).join('')}</ul>`;
+const minis = a => `<div class="minis">${a.map(x => `<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
+const how = a => `<h3 class="sh">Como chegamos a esses números</h3><ol class="how">${a.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ol>`;
+const scard = (cls, title, sub, body, go) => `<div class="scard ${cls}"><div class="shead"><div><h2>${title}</h2><p class="hint" style="margin:0">${sub}</p></div>${go ? `<button class="btn" data-lgo="${go}">Ver passo a passo</button>` : ''}</div>${body}</div>`;
+const NOUN = {geral: 'os dados', qualidade: 'a característica de qualidade', producao: 'o indicador do processo'};
+
+function sumD(sty) {
+  const r = dRes;
+  if (!r) return scard('g1', 'Estatística descritiva', 'Sem dados', '<p>Digite dados na aba Estatística descritiva.</p>');
+  const n = r.n, m = r.mean, samp = st.kind === 's', sd = samp ? r.sdS : r.sdP, cv = sd / m * 100, pc = Math.round(st.conf * 100);
+  const d = (m - r.med) / (r.sdS || 1), noun = NOUN[sty], cc = cvClass(cv);
+  const c = [];
+  c.push(Math.abs(d) < 0.1 ? ['ok', `A média (${fmt(m)}) e a mediana (${fmt(r.med)}) são praticamente iguais: ${noun} se distribui de forma aproximadamente simétrica em torno de ${fmt(m)}.`]
+    : ['info', `A média (${fmt(m)}) está ${d > 0 ? 'acima' : 'abaixo'} da mediana (${fmt(r.med)}): valores ${d > 0 ? 'altos' : 'baixos'} puxam a média, sinal de assimetria ${d > 0 ? 'à direita' : 'à esquerda'}. A mediana representa melhor o valor típico.`]);
+  c.push([cc === 'alta' ? 'warn' : cc === 'média' ? 'info' : 'ok', `A dispersão é ${cc} (CV = ${fmt(cv, 1)}%; desvio padrão de ${fmt(sd)}). ${sty === 'qualidade' ? 'Em qualidade, menos variabilidade significa mais qualidade (Montgomery): reduzir esse desvio é o objetivo da melhoria.' : sty === 'producao' ? 'Na produção, quanto menor a variabilidade, mais previsível é o processo para planejar capacidade, estoques e prazos (Slack).' : ''}`]);
+  if (n > 3 && Math.abs(r.skew) < 1) c.push(['info', `Se ${noun} for aproximadamente normal, cerca de 95% dos valores devem ficar entre ${fmt(m - 2 * sd)} e ${fmt(m + 2 * sd)} (média ± 2 desvios padrão)${sty === 'producao' ? ', uma faixa útil para planejamento' : ''}.`]);
+  c.push(samp && n > 1 ? ['ok', `Com ${pc}% de confiança, a média da população está entre ${fmt(r.ciL)} e ${fmt(r.ciU)}.${n < 30 ? ' Como a amostra é pequena, o intervalo depende da suposição de dados aproximadamente normais.' : ''}`]
+    : ['info', 'Os dados são a população inteira: média e desvio padrão são valores exatos, sem margem de erro.']);
+  c.push(r.out.length ? ['warn', `${r.out.length === 1 ? 'Há 1 valor atípico' : `Há ${r.out.length} valores atípicos`}: ${r.out.map(v => fmt(v)).join('; ')}. ${sty === 'qualidade' ? 'Investigue se há causa atribuível (erro de medição, troca de material, ajuste de máquina).' : 'Verifique se são erros de digitação ou casos especiais antes de tirar conclusões.'}`]
+    : ['ok', 'Nenhum valor atípico pelo critério de 1,5 × IIQ.']);
+  if (n > 3 && isFinite(r.skew)) c.push(Math.abs(r.skew) < 0.5 && Math.abs(r.kurt) < 1 ? ['ok', 'Assimetria e curtose próximas de zero: o formato é compatível com uma distribuição normal (avaliação descritiva, não é teste formal).']
+    : ['info', `Assimetria (${fmt(r.skew, 2)}) e curtose (${fmt(r.kurt, 2)}) indicam formato diferente da normal: resultados que supõem normalidade devem ser lidos com cautela.`]);
+  return scard('g1', 'Estatística descritiva', `${n} valores · ${samp ? 'amostra' : 'população'}`,
+    minis([['Média', fmt(m)], ['Mediana', fmt(r.med)], [samp ? 'Desvio padrão (s)' : 'Desvio padrão (σ)', fmt(sd)], ['Coef. de variação', fmt(cv, 1) + '%'], ...(samp && n > 1 ? [[`IC ${pc}% da média`, `${fmt(r.ciL, 2)} a ${fmt(r.ciU, 2)}`]] : [])]) +
+    how([`Média = soma ÷ n = ${fmt(r.sum)} ÷ ${n} = <b>${fmt(m)}</b>.`, `Mediana = valor central dos ${n} dados ordenados = <b>${fmt(r.med)}</b>.`,
+      `Desvio padrão = raiz da soma dos quadrados dos desvios (${fmt(r.varP * n)}) dividida por ${samp ? 'n − 1' : 'n'} = <b>${fmt(sd)}</b>.`, `CV = desvio padrão ÷ média × 100 = <b>${fmt(cv, 1)}%</b>.`,
+      samp && n > 1 ? `Intervalo de confiança = média ± t × erro padrão = ${fmt(m)} ± ${fmt(r.tc)} × ${fmt(r.se)} = <b>${fmt(r.ciL)} a ${fmt(r.ciU)}</b>.` : '',
+      `Valores atípicos: fora de Q₁ − 1,5·IIQ = ${fmt(r.q1 - 1.5 * r.iqr)} e Q₃ + 1,5·IIQ = ${fmt(r.q3 + 1.5 * r.iqr)}.`]) + claims(c), 'd');
+}
+
+function sumQ(sty) {
+  const r = dRes, q = r && r.q;
+  if (!q) return scard('g6', 'Controle e capacidade do processo', 'Sem dados suficientes', '<p>Digite pelo menos 2 valores na aba Estatística descritiva.</p>');
+  const m = r.mean, s = r.sdS, both = q.hasL && q.hasU, minRef = both ? 1.33 : 1.25, ratio = s / q.sigW;
+  const c = [];
+  c.push(q.outC.length ? ['warn', `${q.outC.length === 1 ? '1 ponto está' : q.outC.length + ' pontos estão'} fora dos limites de controle (observação nº ${q.outC.map(i => i + 1).join(', ')}). O processo não está sob controle estatístico: há indício de causa atribuível, que deve ser investigada e eliminada antes de avaliar a capacidade.`]
+    : ['ok', `Todos os ${r.n} pontos estão dentro dos limites de controle (${fmt(q.lci)} a ${fmt(q.lcs)}). Por esse critério não há evidência de causas atribuíveis: a variação observada é compatível com causas comuns.`]);
+  if (ratio > 1.3) c.push(['info', `O desvio padrão geral (${fmt(s)}) é ${fmt(ratio, 2)} vezes a variação de curto prazo (σ̂ = ${fmt(q.sigW)}), o que sugere mudanças de nível ou tendência ao longo do tempo.`]);
+  if (q.spec) {
+    c.push([q.cpk >= minRef ? 'ok' : q.cpk >= 1 ? 'info' : 'warn', `Cpk = ${fmt(q.cpk, 2)}: o processo é ${q.cpk >= minRef ? 'capaz' : q.cpk >= 1 ? 'marginalmente capaz' : 'não capaz'} de atender à especificação. Montgomery recomenda no mínimo ${fmt(minRef, 2)} para processos existentes com especificação ${both ? 'bilateral' : 'unilateral'}.`]);
+    if (both) c.push(q.cp - q.cpk > 0.1 * q.cp ? ['info', `Cp (${fmt(q.cp, 2)}) é maior que Cpk (${fmt(q.cpk, 2)}): o processo não está centralizado. Levar a média para ${fmt((q.lie + q.lse) / 2)} melhoraria o resultado sem precisar reduzir a variabilidade.`]
+      : ['ok', `Cp (${fmt(q.cp, 2)}) e Cpk (${fmt(q.cpk, 2)}) são próximos: o processo está bem centralizado na especificação.`]);
+    c.push([q.pout > 0.0027 ? 'warn' : 'ok', `Estimativa de ${fmt(q.pout * 1e6, 0)} itens por milhão fora da especificação (${fmt(q.pout * 100, 3)}%), supondo distribuição normal.`]);
+  } else c.push(['info', 'Informe os limites de especificação (LIE e LSE) na aba Estatística descritiva para avaliar a capacidade do processo.']);
+  if (sty === 'producao') c.push(['info', 'Slack trata o controle estatístico de processo como forma de acompanhar a qualidade durante a produção, para agir antes que os defeitos aconteçam.']);
+  c.push(['info', 'A análise de controle considera a ordem em que os valores foram digitados. Se essa não for a ordem de produção, desconsidere as conclusões sobre estabilidade.']);
+  return scard('g6', 'Controle e capacidade do processo', 'Gráfico de medidas individuais e índices de capacidade',
+    minis([['LCI', fmt(q.lci)], ['Linha central', fmt(m)], ['LCS', fmt(q.lcs)], ['Pontos fora', q.outC.length], ...(q.spec ? [['Cpk', fmt(q.cpk, 2)], ['Fora da especificação', fmt(q.pout * 1e6, 0) + ' ppm']] : [])]) +
+    how([`Amplitude móvel média MR̄ = média das ${r.n - 1} diferenças entre valores consecutivos = <b>${fmt(q.mrbar)}</b>.`, `Desvio padrão do processo σ̂ = MR̄ ÷ 1,128 = <b>${fmt(q.sigW)}</b>.`,
+      `Limites de controle = ${fmt(m)} ± 3 × ${fmt(q.sigW)} = <b>${fmt(q.lci)} a ${fmt(q.lcs)}</b>.`,
+      q.spec ? `Cpk = distância da média ao limite de especificação mais próximo ÷ 3σ̂ = <b>${fmt(q.cpk, 2)}</b>.` : '',
+      q.spec ? `Fração fora = área da normal (média ${fmt(m)}, desvio ${fmt(s)}) fora da especificação = <b>${fmt(q.pout * 100, 3)}%</b>.` : '']) + claims(c), 'q');
+}
+
+function sumR(sty) {
+  const R = rRes;
+  if (!R) return scard('g2', 'Correlação e regressão', 'Sem dados suficientes', '<p>Informe pelo menos 3 pares na aba Correlação e regressão.</p>');
+  const {n, xs, a, b, r, r2, seb, t, p, sxx, sxy, syy, mx, my} = R, tq = tInv(0.975, n - 2), lo = b - tq * seb, hi = b + tq * seb;
+  const ar = Math.abs(r), forca = ar >= 0.9 ? 'muito forte' : ar >= 0.7 ? 'forte' : ar >= 0.5 ? 'moderada' : ar >= 0.3 ? 'fraca' : 'muito fraca';
+  const c = [
+    ['ok', `A reta de mínimos quadrados é ŷ = ${fmt(a)} ${b < 0 ? '−' : '+'} ${fmt(Math.abs(b))}·x. ${sty === 'producao' ? 'Para cada unidade adicional de X, Y muda em média' : 'Cada unidade a mais em X muda Y, em média, em'} ${fmt(b)}.`],
+    [ar >= 0.5 ? 'ok' : 'info', `A correlação é ${forca} e ${r >= 0 ? 'positiva' : 'negativa'} (r = ${fmt(r, 3)}). A reta explica ${fmt(r2 * 100, 1)}% da variação de Y.`],
+    p < 0.05 ? ['ok', `A relação é estatisticamente significativa: t = ${fmt(t, 2)} com ${n - 2} graus de liberdade, p = ${pfmt(p)} < 0,05. Rejeita-se H₀: β₁ = 0.`]
+      : ['warn', `Não há evidência suficiente de relação linear: p = ${pfmt(p)} ≥ 0,05, então não se rejeita H₀: β₁ = 0.`],
+    ['info', `Com 95% de confiança, a inclinação verdadeira está entre ${fmt(lo)} e ${fmt(hi)}.`],
+    sty === 'qualidade' ? ['info', 'O diagrama de dispersão é uma das ferramentas básicas da qualidade (Montgomery): se X é uma variável de processo, controlá-la pode ajudar a controlar Y.'] : null,
+    ['warn', `Correlação não prova causa, e previsões fora da faixa de X observada (${fmt(Math.min(...xs))} a ${fmt(Math.max(...xs))}) são extrapolações pouco confiáveis.`]
+  ];
+  return scard('g2', 'Correlação e regressão', `${n} pares (x, y)`,
+    minis([['Correlação (r)', fmt(r, 3)], ['R²', fmt(r2 * 100, 1) + '%'], ['Inclinação (b)', fmt(b)], ['Valor p', pfmt(p)]]) +
+    how([`Médias: x̄ = ${fmt(mx)} e ȳ = ${fmt(my)}.`, `Somas: Sxx = ${fmt(sxx)}, Syy = ${fmt(syy)}, Sxy = ${fmt(sxy)}.`, `Inclinação b = Sxy ÷ Sxx = <b>${fmt(b)}</b>; intercepto a = ȳ − b·x̄ = <b>${fmt(a)}</b>.`,
+      `Correlação r = Sxy ÷ √(Sxx·Syy) = <b>${fmt(r)}</b>; R² = r² = <b>${fmt(r2)}</b>.`, `Teste: t = b ÷ EP(b) = ${fmt(b)} ÷ ${fmt(seb)} = <b>${fmt(t)}</b>, com p = <b>${pfmt(p)}</b>.`]) + claims(c), 'r');
+}
+
+function sumN(sty) {
+  const N = nRes;
+  if (!N) return scard('g4', 'Distribuição normal', 'Sem parâmetros válidos', '<p>Preencha corretamente a aba Distribuição normal.</p>');
+  const {mu, sd, a, b, mode} = N;
+  if (mode === 'inv') return scard('g4', 'Distribuição normal', `X ~ N(${fmt(mu)}; ${fmt(sd)}²)`,
+    minis([['Probabilidade p', fmt(N.p * 100, 2) + '%'], ['z', fmt(N.z, 3)], ['Valor x', fmt(N.x)]]) +
+    how([`z = Φ⁻¹(${fmt(N.p)}) = <b>${fmt(N.z, 4)}</b>.`, `x = μ + z·σ = ${fmt(mu)} + ${fmt(N.z, 4)} × ${fmt(sd)} = <b>${fmt(N.x)}</b>.`]) +
+    claims([['ok', `${fmt(N.p * 100, 2)}% dos valores ficam abaixo de ${fmt(N.x)} e ${fmt(100 - N.p * 100, 2)}% ficam acima.`], ['info', 'O resultado vale se a variável for aproximadamente normal.']]), 'n');
+  const {za, zb, prob} = N, lab = {le: `P(X ≤ ${fmt(a)})`, ge: `P(X ≥ ${fmt(a)})`, in: `P(${fmt(a)} ≤ X ≤ ${fmt(b)})`, out: `P(X ≤ ${fmt(a)} ou X ≥ ${fmt(b)})`}[mode];
+  const c = [['ok', `${lab} = ${fmt(prob * 100, 2)}%: em cada 100 observações, espera-se cerca de ${fmt(prob * 100, 1)} nessa região.`]];
+  if (mode === 'out' && sty !== 'geral') c.push(['info', `Se ${fmt(a)} e ${fmt(b)} forem os limites de especificação, a fração não conforme esperada é ${fmt(prob * 1e6, 0)} ppm.`]);
+  c.push(['info', 'O resultado vale se a variável for aproximadamente normal.']);
+  return scard('g4', 'Distribuição normal', `X ~ N(${fmt(mu)}; ${fmt(sd)}²)`,
+    minis([['Probabilidade', fmt(prob * 100, 2) + '%'], ['z de a', fmt(za, 3)], ...(mode === 'in' || mode === 'out' ? [['z de b', fmt(zb, 3)]] : [])]) +
+    how([`Padronização: z = (x − μ) ÷ σ → z de a = (${fmt(a)} − ${fmt(mu)}) ÷ ${fmt(sd)} = <b>${fmt(za, 3)}</b>${mode === 'in' || mode === 'out' ? `; z de b = <b>${fmt(zb, 3)}</b>` : ''}.`,
+      `Área sob a curva normal padrão pela função Φ: ${lab} = <b>${fmt(prob, 6)}</b>.`]) + claims(c), 'n');
+}
+
+function sumLim() {
+  return scard('g5', 'Cuidados ao usar estas conclusões', 'Suposições por trás dos cálculos', `<ul class="how">
+<li>Conclusões sobre a população supõem que a amostra é aleatória e representativa.</li>
+<li>Intervalos de confiança com amostras pequenas, capacidade do processo e fração fora da especificação supõem distribuição aproximadamente normal.</li>
+<li>O controle estatístico de processo depende da ordem dos dados; a capacidade só faz sentido para processos sob controle.</li>
+<li>Correlação e regressão descrevem associação, não causa; o modelo vale dentro da faixa de X observada.</li>
+<li>Os resultados são arredondados para exibição; as contas internas usam todas as casas decimais.</li></ul>`);
+}
+
+function renderS() {
+  const sty = ['geral', 'qualidade', 'producao'].includes(st.study) ? st.study : 'geral';
+  $('s-study').value = sty;
+  const d = sumD(sty), q = sumQ(sty), r = sumR(sty), n = sumN(sty);
+  $('s-body').innerHTML = (sty === 'qualidade' ? [q, d, r, n] : [d, q, r, n]).join('') + sumLim();
+}
+$('s-study').addEventListener('change', e => { st.study = e.target.value; save(); renderS(); });
+$('s-copy').addEventListener('click', e => copy(e.currentTarget, $('s-body').innerText));
+$('s-body').addEventListener('click', e => {
+  const b = e.target.closest('[data-lgo]'); if (!b) return;
+  st.lt = b.dataset.lgo; save(); location.hash = 'aprenda'; show('aprenda'); $('l-body').scrollIntoView({behavior: smoothB()});
 });
 
 /* ---------- início ---------- */
 $('d-data').value = st.d; $('d-kind').value = st.kind; $('d-conf').value = st.conf;
+$('d-lie').value = st.lie || ''; $('d-lse').value = st.lse || '';
 $('r-data').value = st.r; $('r-x').value = st.rx;
 for (const id of ['mu', 'sd', 'a', 'b', 'p']) $('n-' + id).value = st[id];
 $('n-mode').value = st.mode;
